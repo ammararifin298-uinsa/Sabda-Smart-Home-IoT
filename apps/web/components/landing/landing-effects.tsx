@@ -49,9 +49,9 @@ export function VantaHeroBg() {
           color: 0x60a5fa,
           backgroundColor: 0x0b2363,
           backgroundAlpha: 0.0,
-          points: 9.0,
-          maxDistance: 21.0,
-          spacing: 18.0,
+          points: 7.0,
+          maxDistance: 19.0,
+          spacing: 21.0,
           showDots: true,
         });
       } catch {
@@ -72,11 +72,17 @@ export function VantaHeroBg() {
   }, []);
 
   return (
-    <div
-      ref={containerRef}
-      aria-hidden="true"
-      className="pointer-events-none absolute inset-0 hidden opacity-55 md:block"
-    />
+    <>
+      <div
+        ref={containerRef}
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 hidden opacity-30 md:block"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 hidden bg-gradient-to-r from-[#0B2363]/80 via-[#0E2E7A]/45 to-transparent md:block"
+      />
+    </>
   );
 }
 
