@@ -138,16 +138,27 @@ export function RoughHighlight({
 }
 
 /**
- * Local offline-safe Lottie AI Voice Wave decoration.
+ * Local offline-safe Lottie AI Voice Wave decoration (strictly bounded size).
  */
-export function SabdaVoiceLottie({ className = "h-6 w-10" }: { className?: string }) {
+export function SabdaVoiceLottie({
+  width = 22,
+  height = 14,
+}: {
+  width?: number;
+  height?: number;
+}) {
   return (
-    <Lottie
-      src={VOICE_WAVE_LOTTIE}
-      autoplay
-      loop
+    <span
       aria-hidden="true"
-      className={`inline-block shrink-0 ${className}`}
-    />
+      className="inline-flex shrink-0 items-center justify-center overflow-hidden"
+      style={{ width, height }}
+    >
+      <Lottie
+        src={VOICE_WAVE_LOTTIE}
+        autoplay
+        loop
+        style={{ width, height, display: "block" }}
+      />
+    </span>
   );
 }

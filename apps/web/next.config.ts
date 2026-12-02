@@ -8,6 +8,9 @@ const nextConfig: NextConfig = {
     optimizePackageImports: ["lucide-react", "recharts", "motion", "date-fns"],
   },
   async rewrites() {
+    if (process.env.VERCEL && !process.env.INTERNAL_API_URL) {
+      return [];
+    }
     return [
       { source: "/api/health", destination: `${gatewayTarget}/api/health` },
       { source: "/api/telemetry", destination: `${gatewayTarget}/api/telemetry` },

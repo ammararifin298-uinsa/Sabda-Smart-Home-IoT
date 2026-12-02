@@ -397,8 +397,8 @@ export default function LandingPage() {
               {/* Left Copy */}
               <div className="space-y-5 lg:col-span-6">
                 <div className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/12 px-3.5 py-1 text-xs font-bold text-sky-100">
-                  <SabdaVoiceLottie className="h-4 w-6" />
-                  AI dan Internet of Things
+                  <SabdaVoiceLottie width={22} height={14} />
+                  <span>AI dan Internet of Things</span>
                 </div>
 
                 <div className="space-y-1.5">
@@ -463,8 +463,8 @@ export default function LandingPage() {
                       </div>
                     </div>
                     <div className="flex items-center gap-2 rounded-full bg-[#EEF5FF] px-3 py-1 text-[11px] font-bold text-[#1046A8]">
-                      <SabdaVoiceLottie className="h-4 w-6" />
-                      <span>27.4 °C | 52 %RH</span>
+                      <SabdaVoiceLottie width={20} height={13} />
+                      <span className="whitespace-nowrap">27.4 °C | 52 %RH</span>
                     </div>
                   </div>
 
