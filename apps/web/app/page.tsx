@@ -765,107 +765,124 @@ export default function LandingPage() {
           <GallerySlider />
         </section>
 
-        {/* TIM PENGEMBANG DAN DOSEN PENGAMPU */}
-        <section id="tim" className="scroll-mt-20 space-y-8">
-          <Reveal>
-            <div className="space-y-2 text-center">
-              <span className="poster-pill">Tim Pengembang</span>
-              <h2 className="font-heading text-2xl font-extrabold text-[#0B1F4B] sm:text-3xl">
-                Dosen Pengampu dan Kelompok 3
-              </h2>
-              <p className="mx-auto max-w-2xl text-xs text-[#4B587A] sm:text-sm">
-                Mata Kuliah Internet of Things, Kelas H7A.7, Angkatan 2024,
-                Program Studi Sistem Informasi, Fakultas Sains dan Teknologi,
-                UIN Sunan Ampel Surabaya.
-              </p>
-            </div>
-          </Reveal>
-
-          {/* Kartu Terpisah: Dosen Pengampu (Featured Card di atas) */}
-          <div className="mx-auto max-w-3xl">
-            <article className="sabda-card overflow-hidden border-[#CFE0F8] p-5 sm:p-6">
-              <div className="flex flex-col items-center gap-5 sm:flex-row sm:items-center sm:gap-7">
-                <div className="size-40 shrink-0 overflow-hidden rounded-2xl border border-[#E4EBF7] bg-white sm:size-44">
-                  <img
-                    src={LECTURER_PROFILE.photo}
-                    alt={LECTURER_PROFILE.name}
-                    className="h-full w-full object-contain object-bottom"
-                  />
-                </div>
-                <div className="flex flex-1 flex-col items-center text-center sm:items-start sm:text-left">
-                  <span className="inline-flex rounded-full bg-[#1046A8] px-3 py-1 text-[11px] font-bold text-white">
-                    {LECTURER_PROFILE.role}
-                  </span>
-                  <h3 className="mt-2.5 font-heading text-lg font-extrabold text-[#0B1F4B] sm:text-xl">
-                    {LECTURER_PROFILE.name}
-                  </h3>
-                  <p className="mt-1 text-xs font-semibold text-[#1545AB]">
-                    NIP {LECTURER_PROFILE.nip} | NIDN {LECTURER_PROFILE.nidn}
-                  </p>
-                  <div className="mt-2 space-y-0.5 text-xs text-[#4B587A]">
-                    <p className="font-medium text-[#0B1F4B]">
-                      Program Studi Sistem Informasi
-                    </p>
-                    <p>Fakultas Sains dan Teknologi</p>
-                    <p className="text-[#64708A]">UIN Sunan Ampel Surabaya</p>
-                  </div>
-                  <div className="mt-3.5 flex flex-wrap items-center justify-center gap-2 sm:justify-start">
-                    <a
-                      href={LECTURER_PROFILE.portalUrl}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="rounded-full border border-[#CFE0F8] bg-[#F5F9FF] px-3.5 py-1 text-xs font-semibold text-[#1046A8] transition-colors hover:bg-[#E8F2FF]"
-                    >
-                      Portal Dosen UINSA
-                    </a>
-                    <a
-                      href={LECTURER_PROFILE.scholarUrl}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="rounded-full border border-[#CFE0F8] bg-[#F5F9FF] px-3.5 py-1 text-xs font-semibold text-[#1046A8] transition-colors hover:bg-[#E8F2FF]"
-                    >
-                      Google Scholar
-                    </a>
-                  </div>
-                </div>
+        {/* DOSEN PENGAMPU DAN TIM PENGEMBANG */}
+        <section id="tim" className="scroll-mt-20 space-y-12">
+          {/* Blok 1: Dosen Pengampu */}
+          <div className="space-y-6">
+            <Reveal>
+              <div className="space-y-2 text-center">
+                <span className="poster-pill">Dosen Pengampu</span>
+                <h2 className="font-heading text-2xl font-extrabold text-[#0B1F4B] sm:text-3xl">
+                  Dosen Pengampu Mata Kuliah
+                </h2>
+                <p className="mx-auto max-w-xl text-xs text-[#4B587A] sm:text-sm">
+                  Pembimbing Proyek Ujian Akhir Semester Mata Kuliah Internet of
+                  Things, Program Studi Sistem Informasi, FST UIN Sunan Ampel
+                  Surabaya.
+                </p>
               </div>
-            </article>
-          </div>
+            </Reveal>
 
-          {/* 5 Kartu Anggota Kelompok 3 (1 baris 5 kolom sejajar di desktop, 2+2+1 rata tengah di mobile) */}
-          <div className="flex flex-wrap justify-center gap-3.5 sm:gap-4 lg:grid lg:grid-cols-5">
-            {TEAM_MEMBERS.map((member) => (
-              <article
-                key={member.nim}
-                className="sabda-card-interactive flex w-[calc(50%-0.45rem)] flex-col overflow-hidden sm:w-[calc(33.333%-0.75rem)] lg:w-full"
-              >
-                <div className="aspect-square w-full overflow-hidden border-b border-[#E4EBF7] bg-white p-2 pb-0">
-                  <img
-                    src={member.photo}
-                    alt={member.name}
-                    className="h-full w-full object-contain object-bottom"
-                  />
-                </div>
-                <div className="flex flex-1 flex-col items-center p-3.5 text-center sm:p-4">
-                  <span className="rounded-full border border-[#CFE0F8] bg-[#EEF5FF] px-2.5 py-0.5 text-[10px] font-bold text-[#1046A8]">
-                    Kelompok 3
-                  </span>
-                  <h3 className="mt-2 font-heading text-xs font-bold leading-snug text-[#0B1F4B] sm:text-[13px]">
-                    {member.name}
-                  </h3>
-                  <p className="mt-1 text-[11px] font-semibold text-[#1545AB]">
-                    NIM {member.nim}
-                  </p>
-                  <div className="mt-1.5 space-y-0.5 text-[10px] leading-snug text-[#4B587A] sm:text-[11px]">
-                    <p className="font-medium text-[#0B1F4B]">
-                      Kelas {member.kelas} | Angkatan {member.angkatan}
+            <div className="mx-auto max-w-3xl">
+              <article className="sabda-card overflow-hidden border-[#CFE0F8] p-5 sm:p-6">
+                <div className="flex flex-col items-center gap-5 sm:flex-row sm:items-center sm:gap-7">
+                  <div className="size-40 shrink-0 overflow-hidden rounded-2xl border border-[#E4EBF7] bg-white sm:size-44">
+                    <img
+                      src={LECTURER_PROFILE.photo}
+                      alt={LECTURER_PROFILE.name}
+                      className="h-full w-full object-contain object-bottom"
+                    />
+                  </div>
+                  <div className="flex flex-1 flex-col items-center text-center sm:items-start sm:text-left">
+                    <span className="inline-flex rounded-full bg-[#1046A8] px-3 py-1 text-[11px] font-bold text-white">
+                      {LECTURER_PROFILE.role}
+                    </span>
+                    <h3 className="mt-2.5 font-heading text-lg font-extrabold text-[#0B1F4B] sm:text-xl">
+                      {LECTURER_PROFILE.name}
+                    </h3>
+                    <p className="mt-1 text-xs font-semibold text-[#1545AB]">
+                      NIP {LECTURER_PROFILE.nip} | NIDN {LECTURER_PROFILE.nidn}
                     </p>
-                    <p>Program Studi Sistem Informasi</p>
-                    <p className="text-[#64708A]">Fakultas Sains dan Teknologi</p>
+                    <div className="mt-2 space-y-0.5 text-xs text-[#4B587A]">
+                      <p className="font-medium text-[#0B1F4B]">
+                        Program Studi Sistem Informasi
+                      </p>
+                      <p>Fakultas Sains dan Teknologi</p>
+                      <p className="text-[#64708A]">UIN Sunan Ampel Surabaya</p>
+                    </div>
+                    <div className="mt-3.5 flex flex-wrap items-center justify-center gap-2 sm:justify-start">
+                      <a
+                        href={LECTURER_PROFILE.portalUrl}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="rounded-full border border-[#CFE0F8] bg-[#F5F9FF] px-3.5 py-1 text-xs font-semibold text-[#1046A8] transition-colors hover:bg-[#E8F2FF]"
+                      >
+                        Portal Dosen UINSA
+                      </a>
+                      <a
+                        href={LECTURER_PROFILE.scholarUrl}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="rounded-full border border-[#CFE0F8] bg-[#F5F9FF] px-3.5 py-1 text-xs font-semibold text-[#1046A8] transition-colors hover:bg-[#E8F2FF]"
+                      >
+                        Google Scholar
+                      </a>
+                    </div>
                   </div>
                 </div>
               </article>
-            ))}
+            </div>
+          </div>
+
+          {/* Blok 2: Tim Pengembang Kelompok 3 */}
+          <div className="space-y-6">
+            <Reveal>
+              <div className="space-y-2 text-center">
+                <span className="poster-pill">Tim Pengembang</span>
+                <h2 className="font-heading text-2xl font-extrabold text-[#0B1F4B] sm:text-3xl">
+                  Anggota Kelompok 3
+                </h2>
+                <p className="mx-auto max-w-xl text-xs text-[#4B587A] sm:text-sm">
+                  Kelas H7A.7, Angkatan 2024, Program Studi Sistem Informasi,
+                  Fakultas Sains dan Teknologi, UIN Sunan Ampel Surabaya.
+                </p>
+              </div>
+            </Reveal>
+
+            <div className="flex flex-wrap justify-center gap-3.5 sm:gap-4 lg:grid lg:grid-cols-5">
+              {TEAM_MEMBERS.map((member) => (
+                <article
+                  key={member.nim}
+                  className="sabda-card-interactive flex w-[calc(50%-0.45rem)] flex-col overflow-hidden sm:w-[calc(33.333%-0.75rem)] lg:w-full"
+                >
+                  <div className="aspect-square w-full overflow-hidden border-b border-[#E4EBF7] bg-white p-2 pb-0">
+                    <img
+                      src={member.photo}
+                      alt={member.name}
+                      className="h-full w-full object-contain object-bottom"
+                    />
+                  </div>
+                  <div className="flex flex-1 flex-col items-center p-3.5 text-center sm:p-4">
+                    <span className="rounded-full border border-[#CFE0F8] bg-[#EEF5FF] px-2.5 py-0.5 text-[10px] font-bold text-[#1046A8]">
+                      Kelompok 3
+                    </span>
+                    <h3 className="mt-2 font-heading text-xs font-bold leading-snug text-[#0B1F4B] sm:text-[13px]">
+                      {member.name}
+                    </h3>
+                    <p className="mt-1 text-[11px] font-semibold text-[#1545AB]">
+                      NIM {member.nim}
+                    </p>
+                    <div className="mt-1.5 space-y-0.5 text-[10px] leading-snug text-[#4B587A] sm:text-[11px]">
+                      <p className="font-medium text-[#0B1F4B]">
+                        Kelas {member.kelas} | Angkatan {member.angkatan}
+                      </p>
+                      <p>Program Studi Sistem Informasi</p>
+                      <p className="text-[#64708A]">Fakultas Sains dan Teknologi</p>
+                    </div>
+                  </div>
+                </article>
+              ))}
+            </div>
           </div>
         </section>
       </main>
