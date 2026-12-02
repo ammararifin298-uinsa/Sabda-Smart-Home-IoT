@@ -198,7 +198,7 @@ export function DashboardShell({ children }: { children: React.ReactNode }) {
   };
 
   return (
-    <div className="min-h-screen overflow-x-hidden bg-page-grad text-[#0B1F4B]">
+    <div className="min-h-screen overflow-x-clip bg-page-grad text-[#0B1F4B]">
       {/* Desktop Sidebar (>1024px): 232px */}
       <aside className="fixed inset-y-0 left-0 z-30 hidden w-[232px] flex-col overflow-hidden border-r border-[#E4EBF7] bg-white/90 lg:flex">
         <div className="flex h-[88px] items-center px-5">

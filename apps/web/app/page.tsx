@@ -270,7 +270,7 @@ export default function LandingPage() {
   };
 
   return (
-    <div className="min-h-screen overflow-x-hidden bg-page-grad text-[#0B1F4B]">
+    <div className="min-h-screen overflow-x-clip bg-page-grad text-[#0B1F4B]">
       {/* Sticky Top Navbar */}
       <header className="sticky top-0 z-30 border-b border-[#D8E4F5] bg-white/95 backdrop-blur-xs">
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
@@ -295,7 +295,7 @@ export default function LandingPage() {
                   onClick={() => setActiveSection(link.href)}
                   className={`rounded-xl px-3 py-1.5 text-sm font-semibold transition-colors ${
                     active
-                      ? "border border-[#BFD7F8] bg-[#E8F2FF] font-bold text-[#1046A8] shadow-2xs"
+                      ? "border border-[#BFD7F8] bg-[#E8F2FF] text-[#1046A8] shadow-2xs"
                       : "border border-transparent text-[#4B587A] hover:bg-[#F4F8FF] hover:text-[#1046A8]"
                   }`}
                 >
