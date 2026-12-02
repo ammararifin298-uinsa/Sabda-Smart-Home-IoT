@@ -462,7 +462,7 @@ export default function LandingPage() {
                         </p>
                       </div>
                     </div>
-                    <div className="flex items-center gap-2 rounded-full bg-[#EEF5FF] px-3 py-1 text-[11px] font-bold text-[#1046A8]">
+                    <div className="flex w-full items-center justify-center gap-2 rounded-full bg-[#EEF5FF] px-3 py-1.5 text-[11px] font-bold text-[#1046A8] sm:w-auto sm:py-1">
                       <SabdaVoiceLottie width={20} height={13} />
                       <span className="whitespace-nowrap">27.4 °C | 52 %RH</span>
                     </div>
