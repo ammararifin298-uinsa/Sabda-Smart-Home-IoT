@@ -31,13 +31,17 @@ import { formatDateTimeFull, formatTimeShort } from "@/lib/time";
 import type { ActivityCategory, ActivityEvent } from "@/types/sabda";
 import { cn } from "@/lib/utils";
 
-const CATEGORIES: { value: ActivityCategory | "all"; label: string }[] = [
-  { value: "all", label: "Semua" },
-  { value: "sensor", label: "Sensor" },
-  { value: "lamp", label: "Lampu" },
-  { value: "voice", label: "Perintah suara" },
-  { value: "connection", label: "Koneksi perangkat" },
-  { value: "system", label: "Sistem" },
+const CATEGORIES: {
+  value: ActivityCategory | "all";
+  label: string;
+  mobileLabel: string;
+}[] = [
+  { value: "all", label: "Semua", mobileLabel: "Semua" },
+  { value: "sensor", label: "Sensor", mobileLabel: "Sensor" },
+  { value: "lamp", label: "Lampu", mobileLabel: "Lampu" },
+  { value: "voice", label: "Perintah suara", mobileLabel: "Suara" },
+  { value: "connection", label: "Koneksi perangkat", mobileLabel: "Koneksi" },
+  { value: "system", label: "Sistem", mobileLabel: "Sistem" },
 ];
 
 const CATEGORY_LABEL_MAP: Record<ActivityCategory, string> = {
@@ -146,9 +150,9 @@ export default function ActivityHistoryPage() {
             <Input
               value={searchInput}
               onChange={(e) => setSearchInput(e.target.value)}
-              placeholder="Cari aktivitas, ruangan, perintah, atau ID perangkat..."
+              placeholder="Cari aktivitas atau ruangan..."
               aria-label="Cari aktivitas"
-              className="h-10 rounded-[10px] border-[#E4E9F2] bg-white pl-9 text-sm"
+              className="h-10 rounded-[10px] border-[#E4E9F2] bg-white pl-9 text-xs sm:text-sm"
             />
           </div>
 
@@ -159,25 +163,26 @@ export default function ActivityHistoryPage() {
               value={dateFilter}
               onChange={(e) => setDateFilter(e.target.value)}
               aria-label="Filter tanggal aktivitas"
-              className="h-10 rounded-[10px] border-[#E4E9F2] bg-white pl-9 text-sm"
+              className="h-10 rounded-[10px] border-[#E4E9F2] bg-white pl-9 text-xs sm:text-sm"
             />
           </div>
         </div>
 
-        <div className="flex flex-nowrap items-center gap-2 overflow-x-auto pb-1 sm:flex-wrap sm:pb-0">
+        <div className="grid grid-cols-3 gap-1.5 sm:flex sm:flex-wrap sm:items-center sm:gap-2">
           {CATEGORIES.map((cat) => (
             <button
               key={cat.value}
               type="button"
               onClick={() => setCategory(cat.value)}
               className={cn(
-                "shrink-0 whitespace-nowrap rounded-full border px-3 py-1.5 text-xs font-medium transition-colors",
+                "whitespace-nowrap rounded-full border px-2.5 py-1.5 text-center text-xs font-medium transition-colors sm:px-3",
                 category === cat.value
                   ? "border-[#1545AB] bg-[#1545AB] text-white"
                   : "border-[#E4E9F2] bg-white text-[#64708A] hover:border-[#CBD7EC] hover:text-[#0B1F4B]"
               )}
             >
-              {cat.label}
+              <span className="sm:hidden">{cat.mobileLabel}</span>
+              <span className="hidden sm:inline">{cat.label}</span>
             </button>
           ))}
         </div>
@@ -218,22 +223,22 @@ export default function ActivityHistoryPage() {
                   onClick={() => setSelectedActivity(act)}
                   className="w-full rounded-xl border border-[#E4E9F2] bg-[#F7F9FC]/60 p-4 text-left transition-colors hover:border-[#CBD7EC] hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D5FFF]/40"
                 >
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <p className="font-heading text-sm font-semibold text-[#0B1F4B]">
+                  <div className="flex flex-col gap-1.5 sm:flex-row sm:items-center sm:justify-between sm:gap-2">
+                    <p className="font-heading text-sm font-semibold leading-snug text-[#0B1F4B]">
                       {act.title}
                     </p>
-                    <div className="flex items-center gap-2">
+                    <div className="flex flex-wrap items-center gap-2">
                       <StatusBadge variant="neutral" className="text-[11px]">
                         {CATEGORY_LABEL_MAP[act.category]}
                       </StatusBadge>
-                      <span className="inline-flex items-center gap-1 text-xs font-medium text-[#64708A]">
-                        <Clock className="size-3" />
+                      <span className="inline-flex items-center gap-1 text-[11px] font-medium text-[#64708A] sm:text-xs">
+                        <Clock className="size-3 shrink-0" />
                         {formatDateTimeFull(act.timestamp)} WIB
                       </span>
                     </div>
                   </div>
                   {act.detail && (
-                    <p className="mt-1.5 text-xs leading-relaxed text-[#64708A] line-clamp-2">
+                    <p className="mt-2 text-xs leading-relaxed text-[#64708A]">
                       {formatActivityDetail(act.detail)}
                     </p>
                   )}

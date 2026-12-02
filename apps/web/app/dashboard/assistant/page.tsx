@@ -281,7 +281,7 @@ export default function AiAssistantPage() {
                 </StatusBadge>
               )}
             </div>
-            <div className="flex flex-wrap gap-2">
+            <div className="grid grid-cols-1 gap-2 min-[380px]:grid-cols-2 sm:flex sm:flex-wrap">
               {PROMPT_SUGGESTIONS.map((chip) => (
                 <button
                   key={chip.id}
@@ -297,28 +297,28 @@ export default function AiAssistantPage() {
                   }
                   className={
                     isLiveEsp
-                      ? "inline-flex cursor-not-allowed items-center gap-1.5 rounded-full border border-[#E4EBF7] bg-[#F4F7FC] px-3.5 py-1.5 text-xs font-medium text-[#8591AD] opacity-75"
-                      : "inline-flex items-center gap-1.5 rounded-full border border-[#DCE6F7] bg-[#F7FAFF] px-3.5 py-1.5 text-xs font-semibold text-[#0B1F4B] transition-all hover:-translate-y-0.5 hover:border-[#1D5FFF] hover:bg-white hover:text-[#1D5FFF] disabled:opacity-50"
+                      ? "inline-flex w-full cursor-not-allowed items-center justify-center gap-1.5 rounded-xl border border-[#E4EBF7] bg-[#F4F7FC] px-3 py-2 text-xs font-medium text-[#8591AD] opacity-75 sm:w-auto sm:justify-start sm:rounded-full sm:px-3.5 sm:py-1.5"
+                      : "inline-flex w-full items-center justify-center gap-1.5 rounded-xl border border-[#DCE6F7] bg-[#F7FAFF] px-3 py-2 text-xs font-semibold text-[#0B1F4B] transition-all hover:-translate-y-0.5 hover:border-[#1D5FFF] hover:bg-white hover:text-[#1D5FFF] disabled:opacity-50 sm:w-auto sm:justify-start sm:rounded-full sm:px-3.5 sm:py-1.5"
                   }
                 >
-                  <Sparkles className="size-3.5 text-[#7C5CFF]" />
-                  {chip.label}
+                  <Sparkles className="size-3.5 shrink-0 text-[#7C5CFF]" />
+                  <span className="truncate">{chip.label}</span>
                 </button>
               ))}
             </div>
           </div>
 
           {/* Input Bar (Dalam Pengembangan - nonaktif total) */}
-          <div className="border-t border-[#E4EBF7] bg-[#F7F9FC] px-5 py-3.5">
+          <div className="border-t border-[#E4EBF7] bg-[#F7F9FC] px-4 py-3.5 sm:px-5">
             <div className="flex items-center gap-2">
-              <div className="relative flex-1">
+              <div className="relative min-w-0 flex-1">
                 <Input
                   value={mockDraft}
                   onChange={(e) => setMockDraft(e.target.value)}
-                  placeholder="Chat langsung sedang dalam pengembangan"
+                  placeholder="Chat web dalam pengembangan"
                   disabled
-                  aria-label="Chat langsung sedang dalam pengembangan"
-                  className="h-10 cursor-not-allowed rounded-full border-[#DCE6F7] bg-[#EEF3FA] px-4 pr-4 sm:pr-36 text-xs text-[#64708A]"
+                  aria-label="Chat web dalam pengembangan"
+                  className="h-10 cursor-not-allowed rounded-full border-[#DCE6F7] bg-[#EEF3FA] px-3.5 pr-3.5 sm:px-4 sm:pr-36 text-xs text-[#64708A]"
                 />
                 <span className="pointer-events-none absolute right-2.5 top-1/2 hidden -translate-y-1/2 rounded-full border border-[#CFE0F8] bg-white px-2.5 py-0.5 text-[10px] font-bold text-[#1545AB] sm:inline-flex">
                   Dalam Pengembangan

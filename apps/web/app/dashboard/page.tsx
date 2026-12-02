@@ -109,7 +109,7 @@ export default function DashboardOverviewPage() {
       if (range === "24h") return sensorReadings.slice(-48);
       return liveRangeReadings ?? sensorReadings.slice(-48);
     }
-    if (range === "24h") return sensorReadings.slice(-24);
+    if (range === "1h") return sensorReadings.slice(-24);
     return generateSensorHistory(range, lamps).data;
   }, [backendConnected, range, sensorReadings, liveRangeReadings, lamps]);
 
@@ -418,8 +418,8 @@ export default function DashboardOverviewPage() {
           </div>
 
           {/* Legend + Range Filter */}
-          <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-            <div className="flex items-center gap-4 text-xs text-[#64708A]">
+          <div className="mb-3 flex flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-between">
+            <div className="flex items-center justify-center gap-4 text-xs text-[#64708A] sm:justify-start">
               <span className="inline-flex items-center gap-1.5">
                 <span className="h-0.5 w-3 rounded-full bg-[#06B6D4]" />
                 Suhu (°C)
@@ -430,14 +430,14 @@ export default function DashboardOverviewPage() {
               </span>
             </div>
 
-            <div className="inline-flex rounded-[10px] border border-[#E4E9F2] bg-[#F7F9FC] p-0.5">
+            <div className="grid w-full grid-cols-4 rounded-[10px] border border-[#E4E9F2] bg-[#F7F9FC] p-0.5 sm:inline-flex sm:w-auto">
               {RANGE_OPTIONS.map((opt) => (
                 <button
                   key={opt.value}
                   type="button"
                   onClick={() => setRange(opt.value)}
                   className={cn(
-                    "rounded-lg px-2 py-1 text-[11px] font-medium transition-colors",
+                    "rounded-lg px-2 py-1.5 text-center text-[11px] font-medium transition-colors sm:py-1",
                     range === opt.value
                       ? "bg-white text-[#1D5FFF] shadow-xs"
                       : "text-[#64708A] hover:text-[#0B1F4B]"
@@ -505,13 +505,13 @@ export default function DashboardOverviewPage() {
                     </div>
                   </div>
                 </div>
-                <div className="flex items-center justify-between text-xs text-[#64708A]">
-                  <span>
+                <div className="flex flex-col items-center gap-2 text-xs text-[#64708A] sm:flex-row sm:justify-between">
+                  <span className="text-center sm:text-left">
                     Menampilkan {chartReadings.length} titik pembacaan DHT22
                   </span>
                   <Link
                     href="/dashboard/sensors"
-                    className="font-semibold text-[#1545AB] hover:underline"
+                    className="inline-flex shrink-0 items-center rounded-full border border-[#DCE8FA] bg-[#F5F9FF] px-3.5 py-1.5 text-xs font-semibold text-[#1545AB] transition-colors hover:bg-[#EAF1FF]"
                   >
                     Detail Sensor
                   </Link>
@@ -595,7 +595,7 @@ export default function DashboardOverviewPage() {
               className="flex h-11 min-w-0 flex-1 cursor-not-allowed select-none items-center justify-between gap-2 rounded-full border border-[#DCE6F7] bg-[#F4F7FC] px-3.5 text-xs text-[#64708A]"
             >
               <span className="min-w-0 truncate">
-                Chat langsung belum tersedia
+                Chat web langsung
               </span>
               <span className="shrink-0 whitespace-nowrap rounded-full bg-[#E8F2FF] px-2 py-0.5 text-[10px] font-bold text-[#1545AB]">
                 Segera Hadir
@@ -655,40 +655,37 @@ export default function DashboardOverviewPage() {
                 return (
                   <li
                     key={act.id}
-                    className="flex items-start justify-between gap-3 rounded-xl border border-[#E6EEF9] bg-[#F9FBFF] p-3 transition-colors hover:border-[#CFE0F8] hover:bg-[#F3F8FF]"
+                    className="flex items-start gap-2.5 rounded-xl border border-[#E6EEF9] bg-[#F9FBFF] p-3 transition-colors hover:border-[#CFE0F8] hover:bg-[#F3F8FF]"
                   >
-                    <div className="flex items-start gap-2.5 min-w-0">
-                      <span
-                        className={cn(
-                          "mt-0.5 flex size-8 shrink-0 items-center justify-center rounded-xl",
-                          act.category === "lamp" && "bg-[#FFFBEB] text-[#D97706]",
-                          act.category === "voice" && "bg-[#F3F0FF] text-[#7C5CFF]",
-                          act.category === "sensor" && "bg-[#ECFEFF] text-[#0891B2]",
-                          act.category === "connection" && "bg-[#ECFDF3] text-[#16A34A]",
-                          act.category === "system" && "bg-[#EEF4FF] text-[#1545AB]"
-                        )}
-                      >
-                        {act.category === "lamp" && <Lightbulb className="size-4" />}
-                        {act.category === "voice" && <Bot className="size-4" />}
-                        {act.category === "sensor" && <Thermometer className="size-4" />}
-                        {act.category === "connection" && <Radio className="size-4" />}
-                        {act.category === "system" && <Activity className="size-4" />}
-                      </span>
-                      <div className="min-w-0">
-                        <p className="line-clamp-1 text-xs font-semibold text-[#0B1F4B]">
-                          {act.title}
-                        </p>
-                        <p className="mt-0.5 truncate text-[11px] text-[#64708A]">
+                    <span
+                      className={cn(
+                        "mt-0.5 flex size-8 shrink-0 items-center justify-center rounded-xl",
+                        act.category === "lamp" && "bg-[#FFFBEB] text-[#D97706]",
+                        act.category === "voice" && "bg-[#F3F0FF] text-[#7C5CFF]",
+                        act.category === "sensor" && "bg-[#ECFEFF] text-[#0891B2]",
+                        act.category === "connection" && "bg-[#ECFDF3] text-[#16A34A]",
+                        act.category === "system" && "bg-[#EEF4FF] text-[#1545AB]"
+                      )}
+                    >
+                      {act.category === "lamp" && <Lightbulb className="size-4" />}
+                      {act.category === "voice" && <Bot className="size-4" />}
+                      {act.category === "sensor" && <Thermometer className="size-4" />}
+                      {act.category === "connection" && <Radio className="size-4" />}
+                      {act.category === "system" && <Activity className="size-4" />}
+                    </span>
+                    <div className="min-w-0 flex-1">
+                      <p className="text-xs font-semibold leading-snug text-[#0B1F4B]">
+                        {act.title}
+                      </p>
+                      <div className="mt-1 flex flex-wrap items-center justify-between gap-1.5">
+                        <span className="text-[11px] font-medium text-[#64708A]">
                           {categoryLabel}
-                          {act.detail && !act.detail.startsWith("{")
-                            ? ` | ${act.detail}`
-                            : ""}
-                        </p>
+                        </span>
+                        <span className="shrink-0 rounded-md border border-[#E4EBF7] bg-white px-2 py-0.5 text-[10px] font-semibold tabular-nums text-[#4B587A]">
+                          {formatTimeShort(act.timestamp)} WIB
+                        </span>
                       </div>
                     </div>
-                    <span className="shrink-0 rounded-md bg-white px-2 py-0.5 text-[10px] font-semibold tabular-nums text-[#4B587A] border border-[#E4EBF7]">
-                      {formatTimeShort(act.timestamp)} WIB
-                    </span>
                   </li>
                 );
               })}

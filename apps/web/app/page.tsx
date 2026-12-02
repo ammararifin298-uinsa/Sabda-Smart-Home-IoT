@@ -278,8 +278,8 @@ export default function LandingPage() {
     <div className="min-h-screen overflow-x-clip bg-page-grad text-[#0B1F4B]">
       {/* Sticky Top Navbar */}
       <header className="sticky top-0 z-30 border-b border-[#D8E4F5] bg-white/95 backdrop-blur-xs">
-        <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
-          <Link href="/" aria-label="SABDA Beranda">
+        <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-2 px-4 sm:px-6 lg:px-8">
+          <Link href="/" aria-label="SABDA Beranda" className="min-w-0 shrink">
             <SabdaLogo
               size="sm"
               showTagline
@@ -310,22 +310,22 @@ export default function LandingPage() {
             })}
           </nav>
 
-          <div className="flex items-center gap-2.5">
+          <div className="flex shrink-0 items-center gap-2 sm:gap-2.5">
             {user ? (
               <Link
                 href="/dashboard"
-                className="btn-grad inline-flex h-9 items-center gap-1.5 rounded-full px-4 text-xs font-bold"
+                className="btn-grad inline-flex h-9 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full px-3.5 text-xs font-bold sm:px-4"
               >
-                <Zap className="size-3.5" />
-                Buka Dashboard
+                <Zap className="size-3.5 shrink-0" />
+                <span>Dashboard</span>
               </Link>
             ) : (
               <Link
                 href="/login"
-                className="btn-grad inline-flex h-9 items-center gap-1.5 rounded-full px-4 text-xs font-bold"
+                className="btn-grad inline-flex h-9 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full px-3.5 text-xs font-bold sm:px-4"
               >
-                <LogIn className="size-3.5" />
-                Masuk Akun
+                <LogIn className="size-3.5 shrink-0" />
+                <span>Masuk Akun</span>
               </Link>
             )}
 
@@ -427,16 +427,16 @@ export default function LandingPage() {
                 <div className="grid grid-cols-2 gap-2.5 pt-1 sm:flex sm:flex-wrap sm:items-center sm:gap-3">
                   <Link
                     href={user ? "/dashboard" : "/login"}
-                    className="inline-flex h-11 items-center justify-center gap-1.5 rounded-2xl bg-white px-3.5 text-xs font-extrabold text-[#0B2363] shadow-lg shadow-blue-950/20 transition-colors hover:bg-sky-50 sm:px-5 sm:text-sm"
+                    className="inline-flex h-11 items-center justify-center gap-1.5 whitespace-nowrap rounded-2xl bg-white px-2.5 text-[11px] font-extrabold text-[#0B2363] shadow-lg shadow-blue-950/20 transition-colors hover:bg-sky-50 sm:px-5 sm:text-sm"
                   >
-                    <LogIn className="size-4 shrink-0 text-[#1545AB]" />
-                    <span className="truncate">
+                    <LogIn className="size-3.5 shrink-0 text-[#1545AB] sm:size-4" />
+                    <span>
                       {user ? "Buka Dashboard" : "Masuk Dashboard"}
                     </span>
                   </Link>
                   <a
                     href="#cara-kerja"
-                    className="inline-flex h-11 items-center justify-center gap-1.5 rounded-2xl border border-white/25 bg-white/10 px-3.5 text-xs font-bold text-white transition-colors hover:bg-white/20 sm:px-5 sm:text-sm"
+                    className="inline-flex h-11 items-center justify-center gap-1.5 whitespace-nowrap rounded-2xl border border-white/25 bg-white/10 px-2.5 text-[11px] font-bold text-white transition-colors hover:bg-white/20 sm:px-5 sm:text-sm"
                   >
                     Pelajari Alur
                   </a>
@@ -490,13 +490,13 @@ export default function LandingPage() {
                           key={room.key}
                           type="button"
                           onClick={() => handleToggleHeroRoom(room.key)}
-                          className={`flex items-center justify-between rounded-xl border px-3 py-2 text-xs font-bold transition-colors ${
+                          className={`flex flex-col items-center justify-center gap-1 rounded-xl border px-2 py-2 text-center text-[11px] font-bold transition-colors sm:flex-row sm:justify-between sm:px-3 sm:text-left sm:text-xs ${
                             on
                               ? "border-[#F59E0B]/40 bg-[#FFFBEB] text-[#0B1F4B]"
                               : "border-[#DCE6F7] bg-[#F7FAFF] text-[#64708A]"
                           }`}
                         >
-                          <span className="truncate">{room.label}</span>
+                          <span className="whitespace-nowrap">{room.label}</span>
                           <span
                             className={`rounded-full px-1.5 py-0.5 text-[10px] font-extrabold ${
                               on

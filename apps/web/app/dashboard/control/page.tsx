@@ -219,17 +219,17 @@ export default function SmartDeviceControlPage() {
               maupun Perintah Suara (Xiaozhi).
             </p>
           </div>
-          <div className="flex flex-wrap items-center gap-2">
-            <StatusBadge variant="warning">
-              <Clock className="size-3" />
+          <div className="grid w-full grid-cols-3 gap-2 sm:flex sm:w-auto sm:flex-wrap sm:items-center">
+            <StatusBadge variant="warning" className="justify-center whitespace-nowrap px-2 py-1 text-[11px] sm:px-2.5 sm:text-xs">
+              <Clock className="size-3 shrink-0" />
               Menunggu: {pendingCount}
             </StatusBadge>
-            <StatusBadge variant="success">
-              <CheckCircle2 className="size-3" />
+            <StatusBadge variant="success" className="justify-center whitespace-nowrap px-2 py-1 text-[11px] sm:px-2.5 sm:text-xs">
+              <CheckCircle2 className="size-3 shrink-0" />
               Berhasil: {ackedCount}
             </StatusBadge>
-            <StatusBadge variant="danger">
-              <AlertCircle className="size-3" />
+            <StatusBadge variant="danger" className="justify-center whitespace-nowrap px-2 py-1 text-[11px] sm:px-2.5 sm:text-xs">
+              <AlertCircle className="size-3 shrink-0" />
               Gagal: {failedCount}
             </StatusBadge>
           </div>
