@@ -531,10 +531,10 @@ export default function LandingPage() {
                       <Icon className="size-4 sm:size-5" />
                     </div>
                     <div className="min-w-0">
-                      <p className="truncate text-xs font-extrabold text-[#0B1F4B]">
+                      <p className="text-xs font-extrabold leading-snug text-[#0B1F4B]">
                         {pillar.title}
                       </p>
-                      <p className="line-clamp-1 text-[10px] text-[#64708A] sm:text-[11px]">
+                      <p className="mt-0.5 text-[10px] leading-snug text-[#64708A] sm:text-[11px]">
                         {pillar.sub}
                       </p>
                     </div>
