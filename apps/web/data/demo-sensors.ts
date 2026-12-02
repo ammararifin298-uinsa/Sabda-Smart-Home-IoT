@@ -6,16 +6,82 @@ import type {
 } from "@/types/sabda";
 import { toWibIsoString } from "@/lib/time";
 
+function buildWibDate(
+  baseNowMs: number,
+  dayOffset: number,
+  hourWib: number,
+  minuteWib: number = 0
+): Date {
+  const wibOffsetMs = 7 * 60 * 60 * 1000;
+  const baseWib = new Date(baseNowMs + wibOffsetMs);
+  const year = baseWib.getUTCFullYear();
+  const month = baseWib.getUTCMonth();
+  const day = baseWib.getUTCDate() + dayOffset;
+  const utcMs =
+    Date.UTC(year, month, day, hourWib, minuteWib, 0) - wibOffsetMs;
+  return new Date(utcMs);
+}
+
 /**
  * Menghasilkan data historis sensor DHT22 yang realistis
  * dengan pusat suhu 28.4 C dan kelembapan 65 %RH (isSimulated: true).
+ * Rentang "30d" mencakup 30 hari yang lalu (H-30) hingga 7 hari ke depan (H+7).
  */
 export function generateSensorHistory(
   range: SensorRange,
   currentLamps: LampStateMap = { ruang_tamu: true, kamar: true, dapur: false }
 ): SimulatedPayload<SensorReading[]> {
   const now = Date.now();
-  const pointsConfig: Record<SensorRange, { count: number; stepMs: number }> = {
+
+  if (range === "30d") {
+    const readings: SensorReading[] = [];
+    let seq = 0;
+
+    for (let dayOffset = -30; dayOffset <= 7; dayOffset++) {
+      // 2 titik per hari (08:00 pagi dan 18:00 sore WIB) agar tren harian terlihat halus
+      const slots = [
+        { hour: 8, minute: 0, tempBias: -0.7, humBias: 4 },
+        { hour: 18, minute: 0, tempBias: 0.6, humBias: -3 },
+      ];
+
+      for (const slot of slots) {
+        seq++;
+        const dt = buildWibDate(now, dayOffset, slot.hour, slot.minute);
+        const wave = Math.sin(seq * 0.42);
+        const wave2 = Math.cos(seq * 0.23);
+
+        const isCurrentSlot = dayOffset === 0 && slot.hour === 18;
+        const temp = isCurrentSlot
+          ? 28.4
+          : Number((28.2 + slot.tempBias + wave * 0.9 + wave2 * 0.35).toFixed(1));
+        const hum = isCurrentSlot
+          ? 65
+          : Math.round(65 + slot.humBias - wave * 4 + wave2 * 2);
+
+        readings.push({
+          device_id: "sabda-node-01",
+          timestamp: toWibIsoString(dt),
+          temperature: Math.min(31.8, Math.max(25.6, temp)),
+          humidity: Math.min(80, Math.max(50, hum)),
+          status: "ok",
+          rssi: -57 - (seq % 6),
+          uptime_s: 14_400 + ((seq * 1800) % 86_400),
+          lampu: { ...currentLamps },
+        });
+      }
+    }
+
+    return {
+      isSimulated: true,
+      updatedAt: toWibIsoString(new Date(now)),
+      data: readings,
+    };
+  }
+
+  const pointsConfig: Record<
+    Exclude<SensorRange, "30d">,
+    { count: number; stepMs: number }
+  > = {
     "1h": { count: 18, stepMs: 3 * 60_000 },
     "6h": { count: 24, stepMs: 15 * 60_000 },
     "24h": { count: 28, stepMs: 50 * 60_000 },
@@ -27,7 +93,6 @@ export function generateSensorHistory(
 
   for (let i = count - 1; i >= 0; i--) {
     const t = now - i * stepMs;
-    // Smooth deterministic wave so charts look realistic and consistent
     const wave = Math.sin((count - i) * 0.55);
     const wave2 = Math.cos((count - i) * 0.35);
 
@@ -66,7 +131,6 @@ export function generateNextSimulatedReading(
   const baseTemp = previous?.temperature ?? 28.4;
   const baseHum = previous?.humidity ?? 65;
 
-  // Small realistic drift anchored near 28.4 C & 65 %RH
   const tempPull = (28.4 - baseTemp) * 0.25;
   const humPull = (65 - baseHum) * 0.25;
   const nextTemp = Number(

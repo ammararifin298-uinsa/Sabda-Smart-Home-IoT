@@ -102,7 +102,7 @@ export interface SimulatedPayload<T> {
   updatedAt: string;
 }
 
-export type SensorRange = "1h" | "6h" | "24h" | "7d";
+export type SensorRange = "1h" | "6h" | "24h" | "7d" | "30d";
 
 export type LampStateMap = Record<LampKey, boolean>;
 

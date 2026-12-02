@@ -241,19 +241,23 @@ function deviceReducer(state: DeviceState, action: Action): DeviceState {
 
     case "BACKEND_OFFLINE":
     case "ENTER_DEMO_MODE": {
-      const hasReadings = state.sensorReadings.length >= 6;
+      const enteringFromLive = state.backendConnected || !state.isSimulated;
+      const hasReadings = !enteringFromLive && state.sensorReadings.length >= 6;
       const demoReadings = hasReadings
         ? state.sensorReadings
         : generateSensorHistory("1h", state.lamps).data;
       const demoActivities =
-        state.activities.length > 0
+        !enteringFromLive && state.activities.length > 0
           ? state.activities
           : createInitialActivities().data;
       const demoCommands =
-        state.commands.length > 0
+        !enteringFromLive && state.commands.length > 0
           ? state.commands
           : createInitialLampCommands().data;
       const demoDevices = getMockDevices().data;
+      const demoChats = enteringFromLive
+        ? createInitialChatMessages().data
+        : state.chatMessages;
       const nowMs = Date.now();
       return {
         ...state,
@@ -264,6 +268,8 @@ function deviceReducer(state: DeviceState, action: Action): DeviceState {
         activities: demoActivities,
         commands: demoCommands,
         devices: demoDevices,
+        chatMessages: demoChats,
+        hasLiveVoiceChats: false,
         lastUpdatedMs: nowMs,
         lastUpdatedIso: toWibIsoString(new Date(nowMs)),
       };
@@ -406,7 +412,7 @@ function deviceReducer(state: DeviceState, action: Action): DeviceState {
     case "ADD_ACTIVITY": {
       return {
         ...state,
-        activities: [action.activity, ...state.activities].slice(0, 100),
+        activities: [action.activity, ...state.activities].slice(0, 300),
       };
     }
 

@@ -42,6 +42,7 @@ const RANGES: { value: SensorRange; label: string }[] = [
   { value: "6h", label: "6 Jam" },
   { value: "24h", label: "24 Jam" },
   { value: "7d", label: "7 Hari" },
+  { value: "30d", label: "30 Hari (+7H)" },
 ];
 
 const PAGE_SIZE = 8;
@@ -71,7 +72,8 @@ export default function SensorMonitoringPage() {
       return;
     }
     let cancelled = false;
-    void fetchLiveTelemetryHistory(range)
+    const apiRange = range === "30d" ? "7d" : range;
+    void fetchLiveTelemetryHistory(apiRange)
       .then((rows) => {
         if (!cancelled) setLiveRangeReadings(rows);
       })
@@ -89,7 +91,7 @@ export default function SensorMonitoringPage() {
       if (range === "24h") return sensorReadings;
       return liveRangeReadings ?? sensorReadings;
     }
-    if (range === "24h") return sensorReadings;
+    if (range === "1h") return sensorReadings;
     return generateSensorHistory(range, lamps).data;
   }, [backendConnected, range, sensorReadings, liveRangeReadings, lamps, simulateEmpty]);
 
@@ -155,9 +157,9 @@ export default function SensorMonitoringPage() {
         </div>
 
         {/* Filter Rentang Waktu */}
-        <div className="flex items-center gap-2 w-full sm:w-auto">
-          <div className="grid w-full grid-cols-4 rounded-[10px] border border-[#E4E9F2] bg-white p-1 sm:inline-flex sm:w-auto">
-            {RANGES.map((r) => (
+        <div className="flex items-center gap-2 w-full sm:w-auto overflow-x-auto pb-0.5 sm:pb-0">
+          <div className="inline-flex w-max rounded-[10px] border border-[#E4E9F2] bg-white p-1">
+            {RANGES.filter((r) => !backendConnected || r.value !== "30d").map((r) => (
               <button
                 key={r.value}
                 type="button"
@@ -166,7 +168,7 @@ export default function SensorMonitoringPage() {
                   setPage(1);
                 }}
                 className={cn(
-                  "rounded-lg px-2.5 py-1.5 text-xs font-medium transition-colors text-center sm:px-3",
+                  "shrink-0 whitespace-nowrap rounded-lg px-2.5 py-1.5 text-xs font-medium transition-colors text-center sm:px-3",
                   range === r.value
                     ? "bg-[#1D5FFF] text-white"
                     : "text-[#64708A] hover:text-[#0B1F4B]"

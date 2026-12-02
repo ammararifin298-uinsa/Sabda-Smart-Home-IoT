@@ -76,9 +76,15 @@ export default function ActivityHistoryPage() {
   const [debouncedQuery, setDebouncedQuery] = useState("");
   const [category, setCategory] = useState<ActivityCategory | "all">("all");
   const [dateFilter, setDateFilter] = useState<string>("");
+  const [visibleCount, setVisibleCount] = useState(30);
   const [selectedActivity, setSelectedActivity] = useState<ActivityEvent | null>(
     null
   );
+
+  // Reset pagination ketika filter berubah
+  useEffect(() => {
+    setVisibleCount(30);
+  }, [category, dateFilter, debouncedQuery]);
 
   // Debounce pencarian 250 ms
   useEffect(() => {
@@ -188,7 +194,7 @@ export default function ActivityHistoryPage() {
       ) : (
         <div className="sabda-card p-5 sm:p-6">
           <ol className="relative border-l border-[#E4E9F2] ml-4 space-y-5">
-            {filteredActivities.map((act) => (
+            {filteredActivities.slice(0, visibleCount).map((act) => (
               <li key={act.id} className="pl-7 relative">
                 <span
                   className={cn(
@@ -235,6 +241,18 @@ export default function ActivityHistoryPage() {
               </li>
             ))}
           </ol>
+
+          {filteredActivities.length > visibleCount && (
+            <div className="mt-6 flex justify-center border-t border-[#E4E9F2] pt-5">
+              <button
+                type="button"
+                onClick={() => setVisibleCount((prev) => prev + 30)}
+                className="rounded-xl border border-[#DCE8FA] bg-[#F5F9FF] px-5 py-2.5 text-xs font-semibold text-[#1545AB] transition-colors hover:bg-[#EAF1FF]"
+              >
+                Tampilkan Lebih Banyak ({filteredActivities.length - visibleCount} tersisa)
+              </button>
+            </div>
+          )}
         </div>
       )}
 

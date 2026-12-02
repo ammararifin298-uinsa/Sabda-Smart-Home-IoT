@@ -24,13 +24,34 @@ interface ChartDatum {
   humidity: number | null;
 }
 
+function formatChartAxisLabel(iso: string, multiDay: boolean): string {
+  if (!multiDay) return formatTimeShort(iso);
+  try {
+    return new Intl.DateTimeFormat("id-ID", {
+      timeZone: "Asia/Jakarta",
+      day: "2-digit",
+      month: "short",
+    }).format(new Date(iso));
+  } catch {
+    return formatTimeShort(iso);
+  }
+}
+
 export function SensorChart({
   readings,
   mode,
   height = 220,
 }: SensorChartProps) {
+  const multiDay =
+    readings.length >= 2 &&
+    Math.abs(
+      new Date(readings[readings.length - 1].timestamp).getTime() -
+        new Date(readings[0].timestamp).getTime()
+    ) >
+      26 * 60 * 60 * 1000;
+
   const data: ChartDatum[] = readings.map((r) => ({
-    time: formatTimeShort(r.timestamp),
+    time: formatChartAxisLabel(r.timestamp, multiDay),
     temperature: r.temperature,
     humidity: r.humidity,
   }));

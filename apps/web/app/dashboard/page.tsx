@@ -525,30 +525,30 @@ export default function DashboardOverviewPage() {
       {/* Row 3: Percakapan Terbaru, Aktivitas Terbaru, Ringkasan 2 Perangkat */}
       <div className="stagger grid grid-cols-1 gap-6 lg:grid-cols-3">
         {/* Percakapan Terbaru */}
-        <section className="sabda-card p-5 flex flex-col justify-between">
-          <div>
+        <section className="sabda-card flex min-w-0 flex-col justify-between overflow-hidden p-5">
+          <div className="min-w-0">
             <div className="flex items-center justify-between gap-2 mb-3">
-              <div className="flex items-center gap-2">
-                <MessageSquare className="size-4 text-[#1D5FFF]" />
-                <h3 className="font-heading text-sm font-bold text-[#0B1F4B]">
+              <div className="flex items-center gap-2 min-w-0">
+                <MessageSquare className="size-4 shrink-0 text-[#1D5FFF]" />
+                <h3 className="truncate font-heading text-sm font-bold text-[#0B1F4B]">
                   Percakapan Terbaru
                 </h3>
               </div>
               <Link
                 href="/dashboard/assistant"
-                className="inline-flex items-center gap-1 text-xs font-semibold text-[#1D5FFF] hover:underline"
+                className="inline-flex shrink-0 items-center gap-1 text-xs font-semibold text-[#1D5FFF] hover:underline"
               >
                 Lihat Semua
               </Link>
             </div>
             <StatusBadge
-              variant={hasLiveVoiceChats ? "live" : "simulasi"}
-              dot={hasLiveVoiceChats}
-              className="mb-3 text-[11px]"
+              variant={hasLiveVoiceChats && backendConnected ? "live" : "simulasi"}
+              dot={hasLiveVoiceChats && backendConnected}
+              className="mb-3 max-w-full text-[11px]"
             >
-              {hasLiveVoiceChats
+              {hasLiveVoiceChats && backendConnected
                 ? "Terdeteksi dari Perintah Suara Xiaozhi (Live)"
-                : "Percakapan contoh, menunggu perintah suara Xiaozhi"}
+                : "Percakapan contoh, simulasi suara Xiaozhi"}
             </StatusBadge>
 
             <div className="space-y-3">
@@ -589,15 +589,15 @@ export default function DashboardOverviewPage() {
           </div>
 
           {/* Input chat (dalam pengembangan, nonaktif) */}
-          <div className="mt-4 flex items-center gap-2">
+          <div className="mt-4 flex min-w-0 items-center gap-2">
             <div
               aria-disabled="true"
-              className="flex h-11 flex-1 cursor-not-allowed select-none items-center justify-between gap-2 rounded-full border border-[#DCE6F7] bg-[#F4F7FC] px-4 text-xs text-[#64708A]"
+              className="flex h-11 min-w-0 flex-1 cursor-not-allowed select-none items-center justify-between gap-2 rounded-full border border-[#DCE6F7] bg-[#F4F7FC] px-3.5 text-xs text-[#64708A]"
             >
-              <span className="truncate">
-                Chat langsung sedang dalam pengembangan
+              <span className="min-w-0 truncate">
+                Chat langsung belum tersedia
               </span>
-              <span className="shrink-0 rounded-full bg-[#E8F2FF] px-2 py-0.5 text-[10px] font-bold text-[#1545AB]">
+              <span className="shrink-0 whitespace-nowrap rounded-full bg-[#E8F2FF] px-2 py-0.5 text-[10px] font-bold text-[#1545AB]">
                 Segera Hadir
               </span>
             </div>
@@ -605,7 +605,7 @@ export default function DashboardOverviewPage() {
               type="button"
               disabled
               title="Fitur input suara web segera hadir"
-              className="btn-grad flex size-11 shrink-0 cursor-not-allowed items-center justify-center rounded-full opacity-75"
+              className="btn-grad flex size-10 shrink-0 cursor-not-allowed items-center justify-center rounded-full opacity-75"
             >
               <Mic className="size-4" />
             </button>
