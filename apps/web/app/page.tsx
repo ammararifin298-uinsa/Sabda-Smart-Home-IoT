@@ -32,6 +32,11 @@ import {
 } from "@/components/ui/sheet";
 import { HouseIllustration } from "@/components/dashboard/house-illustration";
 import { GallerySlider } from "@/components/landing/gallery-slider";
+import {
+  RoughHighlight,
+  SabdaVoiceLottie,
+  VantaHeroBg,
+} from "@/components/landing/landing-effects";
 import { useAuth } from "@/hooks/use-auth";
 import type { LampKey, LampStateMap } from "@/types/sabda";
 
@@ -384,6 +389,7 @@ export default function LandingPage() {
         {/* HERO BANNER (Cloud-Computing Structure + SABDA Poster Cobalt/Sky Palette) */}
         <section id="beranda" className="relative">
           <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#0B2363] via-[#1545AB] to-[#2675EC] px-4 pt-7 pb-16 text-white shadow-xl shadow-blue-950/15 sm:px-10 sm:pt-12 sm:pb-24">
+            <VantaHeroBg />
             <CircuitCornerSvg />
             <CircuitCornerSvg flip />
 
@@ -391,7 +397,7 @@ export default function LandingPage() {
               {/* Left Copy */}
               <div className="space-y-5 lg:col-span-6">
                 <div className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/12 px-3.5 py-1 text-xs font-bold text-sky-100">
-                  <Activity className="size-3.5 text-sky-300" />
+                  <SabdaVoiceLottie className="h-4 w-6" />
                   AI dan Internet of Things
                 </div>
 
@@ -400,7 +406,9 @@ export default function LandingPage() {
                     SABDA
                   </h1>
                   <p className="font-heading text-lg font-extrabold tracking-tight text-sky-300 sm:text-xl">
-                    Smart AI-Based Device Assistant
+                    <RoughHighlight type="underline" color="#7DD3FC" strokeWidth={2.2} padding={2}>
+                      Smart AI-Based Device Assistant
+                    </RoughHighlight>
                   </p>
                   <p className="font-heading text-base font-semibold leading-snug text-blue-100 sm:text-lg">
                     Asisten Rumah Pintar Berbasis AI dan IoT
@@ -455,7 +463,7 @@ export default function LandingPage() {
                       </div>
                     </div>
                     <div className="flex items-center gap-2 rounded-full bg-[#EEF5FF] px-3 py-1 text-[11px] font-bold text-[#1046A8]">
-                      <SoundBars className="text-[#1545AB]" height={12} bars={4} />
+                      <SabdaVoiceLottie className="h-4 w-6" />
                       <span>27.4 °C | 52 %RH</span>
                     </div>
                   </div>
@@ -564,7 +572,10 @@ export default function LandingPage() {
               <div className="space-y-2">
                 <span className="poster-pill">Fitur Utama</span>
                 <h2 className="font-heading text-2xl font-extrabold text-[#0B1F4B] sm:text-3xl">
-                  Kendali Cerdas dalam Satu Ekosistem
+                  Kendali Cerdas dalam{" "}
+                  <RoughHighlight type="underline" color="#2675EC" strokeWidth={2.5} padding={2}>
+                    Satu Ekosistem
+                  </RoughHighlight>
                 </h2>
               </div>
               <p className="max-w-md text-sm text-[#4B587A]">
