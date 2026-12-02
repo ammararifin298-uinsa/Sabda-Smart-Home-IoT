@@ -297,12 +297,12 @@ export default function AiAssistantPage() {
                   }
                   className={
                     isLiveEsp
-                      ? "inline-flex w-full cursor-not-allowed items-center justify-center gap-1.5 rounded-xl border border-[#E4EBF7] bg-[#F4F7FC] px-3 py-2 text-xs font-medium text-[#8591AD] opacity-75 sm:w-auto sm:justify-start sm:rounded-full sm:px-3.5 sm:py-1.5"
-                      : "inline-flex w-full items-center justify-center gap-1.5 rounded-xl border border-[#DCE6F7] bg-[#F7FAFF] px-3 py-2 text-xs font-semibold text-[#0B1F4B] transition-all hover:-translate-y-0.5 hover:border-[#1D5FFF] hover:bg-white hover:text-[#1D5FFF] disabled:opacity-50 sm:w-auto sm:justify-start sm:rounded-full sm:px-3.5 sm:py-1.5"
+                      ? "inline-flex w-full cursor-not-allowed items-center justify-center gap-1.5 rounded-xl border border-[#E4EBF7] bg-[#F4F7FC] px-2.5 py-2 text-center text-[11px] font-medium leading-snug text-[#8591AD] opacity-75 sm:w-auto sm:justify-start sm:rounded-full sm:px-3.5 sm:py-1.5 sm:text-left sm:text-xs"
+                      : "inline-flex w-full items-center justify-center gap-1.5 rounded-xl border border-[#DCE6F7] bg-[#F7FAFF] px-2.5 py-2 text-center text-[11px] font-semibold leading-snug text-[#0B1F4B] transition-all hover:-translate-y-0.5 hover:border-[#1D5FFF] hover:bg-white hover:text-[#1D5FFF] disabled:opacity-50 sm:w-auto sm:justify-start sm:rounded-full sm:px-3.5 sm:py-1.5 sm:text-left sm:text-xs"
                   }
                 >
                   <Sparkles className="size-3.5 shrink-0 text-[#7C5CFF]" />
-                  <span className="truncate">{chip.label}</span>
+                  <span>{chip.label}</span>
                 </button>
               ))}
             </div>
