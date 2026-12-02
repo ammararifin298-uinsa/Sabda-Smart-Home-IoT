@@ -240,26 +240,26 @@ export default function SettingsPage() {
         </div>
       </div>
 
-      {/* 5 Settings Tabs (grid 3 kolom di mobile agar tidak terpotong & tanpa scroll horizontal) */}
+      {/* 5 Settings Tabs (grid 3 kolom di mobile dengan tinggi otomatis penuh) */}
       <Tabs defaultValue="profil" className="space-y-5">
-        <TabsList className="grid h-auto w-full grid-cols-3 gap-1.5 rounded-2xl border border-[#E4E9F2] bg-white p-1.5 sm:inline-flex sm:w-auto sm:flex-nowrap sm:justify-start sm:gap-1">
-          <TabsTrigger value="profil" className="justify-center rounded-xl text-xs gap-1.5 px-2.5 py-2 sm:px-3">
+        <TabsList className="grid !h-auto w-full grid-cols-3 gap-1.5 rounded-2xl border border-[#E4E9F2] bg-white p-1.5 sm:inline-flex sm:w-auto sm:flex-nowrap sm:justify-start sm:gap-1">
+          <TabsTrigger value="profil" className="h-9 justify-center rounded-xl text-xs gap-1.5 px-2.5 data-active:bg-[#EEF4FF] data-active:text-[#1545AB] data-active:shadow-none sm:px-3">
             <User className="size-3.5 shrink-0" />
             <span>Profil</span>
           </TabsTrigger>
-          <TabsTrigger value="akun" className="justify-center rounded-xl text-xs gap-1.5 px-2.5 py-2 sm:px-3">
+          <TabsTrigger value="akun" className="h-9 justify-center rounded-xl text-xs gap-1.5 px-2.5 data-active:bg-[#EEF4FF] data-active:text-[#1545AB] data-active:shadow-none sm:px-3">
             <Shield className="size-3.5 shrink-0" />
             <span>Akun</span>
           </TabsTrigger>
-          <TabsTrigger value="preferensi" className="justify-center rounded-xl text-xs gap-1.5 px-2.5 py-2 sm:px-3">
+          <TabsTrigger value="preferensi" className="h-9 justify-center rounded-xl text-xs gap-1.5 px-2.5 data-active:bg-[#EEF4FF] data-active:text-[#1545AB] data-active:shadow-none sm:px-3">
             <Sliders className="size-3.5 shrink-0" />
             <span>Preferensi</span>
           </TabsTrigger>
-          <TabsTrigger value="notifikasi" className="justify-center rounded-xl text-xs gap-1.5 px-2.5 py-2 sm:px-3">
+          <TabsTrigger value="notifikasi" className="h-9 justify-center rounded-xl text-xs gap-1.5 px-2.5 data-active:bg-[#EEF4FF] data-active:text-[#1545AB] data-active:shadow-none sm:px-3">
             <Bell className="size-3.5 shrink-0" />
             <span>Notifikasi</span>
           </TabsTrigger>
-          <TabsTrigger value="tentang" className="justify-center rounded-xl text-xs gap-1.5 px-2.5 py-2 sm:px-3">
+          <TabsTrigger value="tentang" className="h-9 justify-center rounded-xl text-xs gap-1.5 px-2.5 data-active:bg-[#EEF4FF] data-active:text-[#1545AB] data-active:shadow-none sm:px-3">
             <Info className="size-3.5 shrink-0" />
             <span>Tentang</span>
           </TabsTrigger>
