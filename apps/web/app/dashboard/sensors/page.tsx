@@ -139,22 +139,24 @@ export default function SensorMonitoringPage() {
             <h2 className="font-heading text-xl font-bold text-[#0B1F4B]">
               Pemantauan Sensor DHT22
             </h2>
-            <StatusBadge variant={sensorStatus === "ok" ? "live" : "danger"}>
-              {sensorStatus === "ok" ? "Live" : healthMeta[sensorStatus].label}
-            </StatusBadge>
+            {sensorStatus !== "ok" && (
+              <StatusBadge variant="danger">
+                {healthMeta[sensorStatus].label}
+              </StatusBadge>
+            )}
             <DataModeBadge />
           </div>
-          <p className="mt-1 text-sm text-[#64708A]">
-            Sumber data: ESP32 V1 IoT Node, Pembacaan terakhir:{" "}
-            <strong className="font-medium text-[#0B1F4B]">
+          <p className="mt-1 text-xs sm:text-sm text-[#64708A] leading-relaxed">
+            Sumber data: ESP32 V1 IoT Node. Pembacaan terakhir:{" "}
+            <strong className="font-medium text-[#0B1F4B] whitespace-nowrap">
               {formatDateTimeFull(latestSensor.timestamp)} WIB
             </strong>
           </p>
         </div>
 
         {/* Filter Rentang Waktu */}
-        <div className="flex flex-wrap items-center gap-2">
-          <div className="inline-flex rounded-[10px] border border-[#E4E9F2] bg-white p-1">
+        <div className="flex items-center gap-2 w-full sm:w-auto">
+          <div className="grid w-full grid-cols-4 rounded-[10px] border border-[#E4E9F2] bg-white p-1 sm:inline-flex sm:w-auto">
             {RANGES.map((r) => (
               <button
                 key={r.value}
@@ -164,7 +166,7 @@ export default function SensorMonitoringPage() {
                   setPage(1);
                 }}
                 className={cn(
-                  "rounded-lg px-3 py-1.5 text-xs font-medium transition-colors",
+                  "rounded-lg px-2.5 py-1.5 text-xs font-medium transition-colors text-center sm:px-3",
                   range === r.value
                     ? "bg-[#1D5FFF] text-white"
                     : "text-[#64708A] hover:text-[#0B1F4B]"
@@ -177,10 +179,10 @@ export default function SensorMonitoringPage() {
         </div>
       </div>
 
-      {/* Top 3 KPI + Health Cards (2-col compact on mobile) */}
+      {/* Top 3 KPI + Health Cards (2-col centered on mobile) */}
       <div className="stagger grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3">
-        <div className="sabda-card p-3.5 sm:p-5">
-          <div className="flex items-center justify-between">
+        <div className="sabda-card flex flex-col items-center text-center p-4 sm:items-stretch sm:text-left sm:p-5">
+          <div className="flex flex-col-reverse items-center gap-1.5 sm:flex-row sm:items-center sm:justify-between">
             <span className="text-[11px] sm:text-xs font-medium text-[#64708A]">
               Suhu Saat Ini
             </span>
@@ -198,8 +200,8 @@ export default function SensorMonitoringPage() {
           </p>
         </div>
 
-        <div className="sabda-card p-3.5 sm:p-5">
-          <div className="flex items-center justify-between">
+        <div className="sabda-card flex flex-col items-center text-center p-4 sm:items-stretch sm:text-left sm:p-5">
+          <div className="flex flex-col-reverse items-center gap-1.5 sm:flex-row sm:items-center sm:justify-between">
             <span className="text-[11px] sm:text-xs font-medium text-[#64708A]">
               Kelembapan
             </span>
@@ -217,12 +219,12 @@ export default function SensorMonitoringPage() {
           </p>
         </div>
 
-        <div className="sabda-card col-span-2 p-4 sm:p-5 md:col-span-1">
-          <div className="flex items-center justify-between">
-            <span className="text-xs font-medium text-[#64708A]">
+        <div className="sabda-card col-span-2 flex flex-col items-center text-center p-4 sm:items-stretch sm:text-left sm:p-5 md:col-span-1">
+          <div className="flex items-center justify-center gap-2 sm:justify-between">
+            <span className="text-xs font-semibold text-[#0B1F4B] sm:font-medium sm:text-[#64708A]">
               Kesehatan Sensor DHT22
             </span>
-            <div className="flex size-9 items-center justify-center rounded-xl bg-[#ECFDF3] text-[#16A34A]">
+            <div className="flex size-8 sm:size-9 items-center justify-center rounded-xl bg-[#ECFDF3] text-[#16A34A]">
               {sensorStatus === "disconnected" ? (
                 <WifiOff className="size-4 text-[#DC2626]" />
               ) : (
@@ -230,7 +232,7 @@ export default function SensorMonitoringPage() {
               )}
             </div>
           </div>
-          <div className="mt-2 flex items-center gap-2">
+          <div className="mt-2 flex items-center justify-center sm:justify-start gap-2">
             <StatusBadge variant={healthMeta[sensorStatus].variant} dot>
               {healthMeta[sensorStatus].label}
             </StatusBadge>
@@ -240,7 +242,7 @@ export default function SensorMonitoringPage() {
           </p>
           {/* Simulator status switcher (hanya tampil saat mode simulasi) */}
           {isSimulated && (
-            <div className="mt-3 flex flex-wrap gap-1.5">
+            <div className="mt-3 flex flex-wrap items-center justify-center sm:justify-start gap-1.5">
               {(["ok", "error", "disconnected"] as SensorStatus[]).map((st) => (
                 <button
                   key={st}

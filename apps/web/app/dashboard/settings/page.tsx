@@ -205,20 +205,20 @@ export default function SettingsPage() {
         {/* Tab 1: Profil (Full-width balanced 2-column grid) */}
         <TabsContent value="profil">
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-            <div className="sabda-card p-6 lg:col-span-7">
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <div>
+            <div className="sabda-card p-5 sm:p-6 lg:col-span-7">
+              <div className="space-y-1">
+                <div className="flex flex-wrap items-center justify-between gap-2">
                   <h3 className="font-heading text-base font-bold text-[#0B1F4B]">
                     Informasi Profil Akun
                   </h3>
-                  <p className="mt-0.5 text-xs text-[#64708A]">
-                    Data akun aktif yang terhubung langsung dengan autentikasi
-                    PostgreSQL SABDA.
-                  </p>
+                  <StatusBadge variant={isAdmin ? "live" : "success"}>
+                    {isAdmin ? "Admin Rumah" : "Anggota Keluarga"}
+                  </StatusBadge>
                 </div>
-                <StatusBadge variant={isAdmin ? "live" : "success"}>
-                  {isAdmin ? "Admin Rumah" : "Anggota Keluarga"}
-                </StatusBadge>
+                <p className="text-xs text-[#64708A]">
+                  Data akun aktif yang terhubung langsung dengan autentikasi
+                  PostgreSQL SABDA.
+                </p>
               </div>
             <form onSubmit={handleSubmit(onSaveProfile)} className="mt-5 space-y-4">
               <div className="space-y-1.5">
@@ -270,7 +270,7 @@ export default function SettingsPage() {
                 )}
               </div>
 
-              <Button type="submit" className="rounded-xl btn-grad">
+              <Button type="submit" className="h-10 w-full sm:w-auto rounded-xl px-6 btn-grad">
                 Simpan Profil
               </Button>
             </form>
@@ -384,20 +384,20 @@ export default function SettingsPage() {
                   {familyUsers.map((u) => (
                     <div
                       key={u.id}
-                      className="flex items-center justify-between gap-3 px-4 py-3"
+                      className="flex flex-wrap items-center justify-between gap-3 px-4 py-3.5"
                     >
                       <div className="min-w-0">
-                        <p className="text-xs font-semibold text-[#0B1F4B]">
-                          {u.name}{" "}
-                          <span className="font-normal text-[#64708A]">
-                            ({u.relation})
+                        <p className="text-xs font-bold text-[#0B1F4B]">
+                          {u.name}
+                          <span className="ml-1.5 font-normal text-[#64708A]">
+                            {u.relation}
                           </span>
                         </p>
-                        <p className="truncate text-[11px] text-[#64708A]">
+                        <p className="mt-0.5 truncate text-[11px] text-[#64708A]">
                           {u.email}
                         </p>
                       </div>
-                      <div className="flex items-center gap-2">
+                      <div className="flex shrink-0 items-center gap-2">
                         <StatusBadge variant={u.role === "admin" ? "live" : "success"}>
                           {u.role === "admin" ? "Admin" : "Keluarga"}
                         </StatusBadge>
@@ -406,9 +406,10 @@ export default function SettingsPage() {
                             type="button"
                             onClick={() => handleDeleteUser(u)}
                             aria-label={`Hapus ${u.name}`}
-                            className="rounded-lg p-1.5 text-[#64708A] hover:bg-[#FEF2F2] hover:text-[#DC2626]"
+                            className="inline-flex items-center gap-1 rounded-lg border border-[#FECACA] bg-[#FEF2F2] px-2.5 py-1 text-[11px] font-semibold text-[#DC2626] transition-colors hover:bg-[#FEE2E2]"
                           >
                             <Trash2 className="size-3.5" />
+                            <span>Hapus</span>
                           </button>
                         )}
                       </div>
@@ -550,7 +551,7 @@ export default function SettingsPage() {
                         type="button"
                         disabled={disabled}
                         onClick={() => setDataSourceMode(opt.id)}
-                        className={`rounded-xl border p-3 text-left transition-colors ${
+                        className={`flex flex-col items-center justify-center rounded-xl border p-3.5 text-center transition-colors ${
                           active
                             ? "border-[#1545AB] bg-[#EEF5FF]"
                             : "border-[#E4E9F2] bg-white hover:bg-[#F7F9FC]"

@@ -110,11 +110,11 @@ export default function AiAssistantPage() {
           </div>
 
           {!isLiveEsp && (
-            <div className="flex flex-wrap items-center gap-2.5">
+            <div className="flex w-full sm:w-auto items-center gap-2.5">
               <Button
                 disabled={anyPending}
                 onClick={handleDemoVoiceCommand}
-                className="btn-grad h-10 rounded-full px-5 text-xs font-semibold"
+                className="btn-grad h-10 w-full sm:w-auto rounded-full px-5 text-xs font-semibold"
               >
                 <Play className="mr-1.5 size-3.5" />
                 Simulasikan Perintah Suara
@@ -126,11 +126,11 @@ export default function AiAssistantPage() {
         {/* Clean Permanent Notice Strip */}
         <div
           role="status"
-          className="mt-4 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#CFE0F8] bg-[#F5F9FF] px-4 py-2.5 text-xs"
+          className="mt-4 flex flex-col gap-2 rounded-xl border border-[#CFE0F8] bg-[#F5F9FF] px-3.5 py-2.5 text-xs sm:flex-row sm:items-center sm:justify-between sm:px-4"
         >
-          <div className="flex items-center gap-2 text-[#0B1F4B]">
-            <AlertCircle className="size-4 shrink-0 text-[#1545AB]" />
-            <span className="font-semibold text-[#0B1F4B]">
+          <div className="flex items-start gap-2 text-[#0B1F4B] sm:items-center">
+            <AlertCircle className="mt-0.5 size-4 shrink-0 text-[#1545AB] sm:mt-0" />
+            <span className="font-semibold leading-snug text-[#0B1F4B]">
               {hasLiveVoiceChats
                 ? "Riwayat perintah suara Xiaozhi (lampu dan suhu) aktif."
                 : "Riwayat otomatis menangkap perintah lampu dan suhu dari Xiaozhi."}
@@ -142,7 +142,7 @@ export default function AiAssistantPage() {
           <StatusBadge
             variant={hasLiveVoiceChats ? "live" : "neutral"}
             dot={hasLiveVoiceChats}
-            className="text-[10px]"
+            className="w-fit shrink-0 text-[10px]"
           >
             {hasLiveVoiceChats ? "Live Xiaozhi" : "Dalam Pengembangan"}
           </StatusBadge>

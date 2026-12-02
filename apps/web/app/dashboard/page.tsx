@@ -169,8 +169,8 @@ export default function DashboardOverviewPage() {
       {/* Row 1: 4 Summary KPI Cards (2x2 compact grid on mobile) */}
       <div className="stagger grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-4">
         {/* Card 1: Perangkat Online */}
-        <div className="sabda-card p-3.5 sm:p-5 flex items-center justify-between gap-2 sm:gap-4">
-          <div className="flex items-center gap-2.5 sm:gap-3.5 min-w-0">
+        <div className="sabda-card p-3.5 sm:p-5 flex items-center justify-center sm:justify-between gap-2 sm:gap-4">
+          <div className="flex flex-col items-center text-center sm:flex-row sm:text-left gap-2 sm:gap-3.5 min-w-0">
             <div className="flex size-9 sm:size-12 shrink-0 items-center justify-center rounded-full tint-blue">
               <Cpu className="size-4 sm:size-5" />
             </div>
@@ -190,8 +190,8 @@ export default function DashboardOverviewPage() {
         </div>
 
         {/* Card 2: Lampu Aktif + Progress Ring */}
-        <div className="sabda-card p-3.5 sm:p-5 flex items-center justify-between gap-2 sm:gap-4">
-          <div className="flex items-center gap-2.5 sm:gap-3.5 min-w-0">
+        <div className="sabda-card p-3.5 sm:p-5 flex items-center justify-center sm:justify-between gap-2 sm:gap-4">
+          <div className="flex flex-col items-center text-center sm:flex-row sm:text-left gap-2 sm:gap-3.5 min-w-0">
             <div className="flex size-9 sm:size-12 shrink-0 items-center justify-center rounded-full tint-amber">
               <Lightbulb className="size-4 sm:size-5" />
             </div>
@@ -232,8 +232,8 @@ export default function DashboardOverviewPage() {
         </div>
 
         {/* Card 3: Suhu Ruangan */}
-        <div className="sabda-card p-3.5 sm:p-5 flex items-center justify-between gap-2 sm:gap-3">
-          <div className="flex items-center gap-2.5 sm:gap-3.5 min-w-0">
+        <div className="sabda-card p-3.5 sm:p-5 flex items-center justify-center sm:justify-between gap-2 sm:gap-3">
+          <div className="flex flex-col items-center text-center sm:flex-row sm:text-left gap-2 sm:gap-3.5 min-w-0">
             <div className="flex size-9 sm:size-12 shrink-0 items-center justify-center rounded-full tint-cyan">
               <Thermometer className="size-4 sm:size-5" />
             </div>
@@ -253,8 +253,8 @@ export default function DashboardOverviewPage() {
         </div>
 
         {/* Card 4: Kelembapan */}
-        <div className="sabda-card p-3.5 sm:p-5 flex items-center justify-between gap-2 sm:gap-3">
-          <div className="flex items-center gap-2.5 sm:gap-3.5 min-w-0">
+        <div className="sabda-card p-3.5 sm:p-5 flex items-center justify-center sm:justify-between gap-2 sm:gap-3">
+          <div className="flex flex-col items-center text-center sm:flex-row sm:text-left gap-2 sm:gap-3.5 min-w-0">
             <div className="flex size-9 sm:size-12 shrink-0 items-center justify-center rounded-full tint-violet">
               <Droplets className="size-4 sm:size-5" />
             </div>
@@ -393,7 +393,7 @@ export default function DashboardOverviewPage() {
 
           {/* 2 Mini Sensor Metric Pills */}
           <div className="grid grid-cols-2 gap-3 mb-4">
-            <div className="rounded-2xl border border-[#CFFAFE] bg-[#F0FDFF] p-3.5 flex items-center gap-3">
+            <div className="rounded-2xl border border-[#CFFAFE] bg-[#F0FDFF] p-3.5 flex items-center justify-center gap-2.5 text-center sm:text-left">
               <Thermometer className="size-6 shrink-0 text-[#06B6D4]" />
               <div>
                 <p className="font-heading text-lg font-bold text-[#0B1F4B]">
@@ -404,7 +404,7 @@ export default function DashboardOverviewPage() {
                 </p>
               </div>
             </div>
-            <div className="rounded-2xl border border-[#DDD6FE] bg-[#F7F5FF] p-3.5 flex items-center gap-3">
+            <div className="rounded-2xl border border-[#DDD6FE] bg-[#F7F5FF] p-3.5 flex items-center justify-center gap-2.5 text-center sm:text-left">
               <Droplets className="size-6 shrink-0 text-[#7C5CFF]" />
               <div>
                 <p className="font-heading text-lg font-bold text-[#0B1F4B]">
