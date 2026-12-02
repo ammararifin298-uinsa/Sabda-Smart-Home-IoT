@@ -1,7 +1,8 @@
 # realtime-service
-**Status: ABU-ABU (folder disediakan).**
 
-Tanggung jawab (rencana): mendorong pembaruan ke dashboard lewat WebSocket atau SSE.
+**Status: Dalam Pengembangan**
 
-Saat ini tidak diperlukan: dashboard memakai polling 5 detik sesuai proposal.
-Kembangkan hanya bila butuh real-time sejati. Rute gateway yang disarankan: `/api/stream`.
+Layanan ini disiapkan untuk mendorong pembaruan telemetri sensor dan status lampu ke browser menggunakan WebSocket atau Server-Sent Events (SSE).
+
+**Implementasi Aktif Saat Ini:**
+Dashboard web melakukan sinkronisasi data real-time melalui polling periodik ke API Gateway (`:4000`).

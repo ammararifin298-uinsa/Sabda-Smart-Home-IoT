@@ -1,13 +1,8 @@
 # assistant-service
-**Status: ABU-ABU (folder disediakan).**
 
-Tanggung jawab (rencana): menyimpan dan menyajikan percakapan AI untuk halaman AI Assistant.
+**Status: Dalam Pengembangan**
 
-Belum terverifikasi (lihat docs/open-questions.md, pertanyaan 34-36):
-- Apakah riwayat percakapan Xiaozhi bisa diambil lewat API atau webhook.
-- Panggilan MCP hanya membawa argumen alat, bukan teks percakapan.
-- Di log MCP, `agentId` terkirim tetapi `clientId` dan `serialNumber` kosong, jadi identitas perangkat per sesi belum bisa diandalkan.
+Layanan ini disiapkan untuk fitur interaksi chat langsung dan input suara dua arah dari antarmuka web ke Xiaozhi AI (`ESP32-S3`).
 
-Alternatif yang mungkin: V1 mencatat tiap panggilan MCP dan mengirimnya sebagai event ke `activity-service`
-(kategori `voice`). Itu hanya mencatat aksi, bukan teks percakapan.
-Sampai terverifikasi, frontend memakai percakapan contoh berlabel simulasi.
+**Implementasi Aktif Saat Ini:**
+Perintah suara asli dari pengguna ke perangkat fisik **ESP32-S3 Xiaozhi** yang mengubah lampu pada **ESP32 V1** sudah otomatis terdeteksi oleh `telemetry-service` dan `relay-command-service`, lalu ditampilkan pada riwayat percakapan halaman Asisten AI di dashboard.

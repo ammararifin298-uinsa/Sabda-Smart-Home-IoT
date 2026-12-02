@@ -1,5 +1,8 @@
 # notification-service
-**Status: OPSIONAL (folder disediakan).**
 
-Tanggung jawab (rencana): notifikasi sistem, mis. sensor error, perangkat disconnected (>30 detik tanpa telemetri).
-Belum ada keputusan kanal (in-app, email, push).
+**Status: Dalam Pengembangan**
+
+Layanan ini disiapkan untuk pengiriman notifikasi eksternal (push notification, email, atau bot pesan) apabila sensor DHT22 mengalami gangguan atau perangkat ESP32 terputus.
+
+**Implementasi Aktif Saat Ini:**
+Notifikasi status perangkat dan riwayat aktivitas sudah tampil langsung pada panel lonceng notifikasi di dashboard web.

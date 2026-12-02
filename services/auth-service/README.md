@@ -1,8 +1,8 @@
 # auth-service
-**Status: BELUM DIRANCANG (folder disediakan).**
 
-Tanggung jawab: login admin, sesi/JWT, profil. Frontend tahap ini memakai login mock.
+**Status: Dalam Pengembangan**
 
-Belum diputuskan: metode auth (email+password, magic link, SSO), penyimpanan user, role selain Administrator.
-Rute gateway yang disarankan: `/api/auth/*`.
-Catatan: ini auth untuk pengguna dashboard, terpisah dari device token milik `device-service`.
+Layanan ini disiapkan untuk pemisahan modul autentikasi dan manajemen pengguna secara mandiri pada tahap pengembangan lanjutan.
+
+**Implementasi Aktif Saat Ini:**
+Autentikasi akun keluarga RBAC (**Suami sebagai Admin Rumah** dan **Istri sebagai Anggota Keluarga**) dengan hashing `scrypt` di PostgreSQL serta sesi cookie `HttpOnly` saat ini sudah berjalan aktif melalui `services/device-service` (`/api/auth/*`) dan `apps/web/app/api/auth/*`.
