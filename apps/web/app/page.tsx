@@ -295,7 +295,7 @@ export default function LandingPage() {
               >
                 <Menu className="size-4 text-[#0B1F4B]" />
               </SheetTrigger>
-              <SheetContent side="right" className="w-[228px] max-w-[72vw] bg-white p-0">
+              <SheetContent side="right" className="gap-0 bg-white p-0">
                 <SheetHeader className="border-b border-[#E4E9F2] px-4 py-3.5 text-left">
                   <SheetTitle>
                     <SabdaLogo size="sm" />

@@ -280,14 +280,14 @@ export function DashboardShell({ children }: { children: React.ReactNode }) {
               </SheetTrigger>
               <SheetContent
                 side="left"
-                className="flex w-[228px] max-w-[72vw] flex-col bg-white p-0"
+                className="flex flex-col gap-0 bg-white p-0"
               >
                 <SheetHeader className="border-b border-[#E4E9F2] px-4 py-3.5 text-left">
                   <SheetTitle>
                     <SabdaLogo size="sm" />
                   </SheetTitle>
                 </SheetHeader>
-                <div className="flex-1 overflow-y-auto px-2.5 py-3">
+                <div className="flex-1 overflow-y-auto px-3 py-3">
                   <SidebarNavList
                     pathname={pathname}
                     onNavigate={() => setMobileOpen(false)}
