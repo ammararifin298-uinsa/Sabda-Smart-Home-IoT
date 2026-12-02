@@ -106,8 +106,8 @@ export default function LoginPage() {
         className="absolute -top-10 -right-24 h-64 w-[820px] opacity-40"
       />
 
-      <main className="relative z-10 mx-auto flex w-full max-w-6xl flex-1 items-center px-4 py-4 sm:px-6 sm:py-8 lg:px-8">
-        <div className="grid w-full grid-cols-1 items-center gap-4 lg:grid-cols-12 lg:gap-10">
+      <main className="relative z-10 mx-auto flex w-full max-w-6xl flex-1 items-center px-4 py-3 sm:px-6 sm:py-8 lg:px-8">
+        <div className="grid w-full grid-cols-1 items-center gap-3 lg:grid-cols-12 lg:gap-10">
           {/* Left Light-Theme Showcase Column (compact header on mobile so Login fits without scroll) */}
           <div className="flex flex-col space-y-4 lg:col-span-7 lg:space-y-6">
             <div className="flex items-center justify-between gap-3">
@@ -188,10 +188,10 @@ export default function LoginPage() {
 
           {/* Right Clean Login Card (5 cols, full column width, balanced) */}
           <div className="w-full lg:col-span-5">
-            <div className="sabda-panel p-5 sm:p-8">
+            <div className="sabda-panel p-4 sm:p-8">
               <div className="flex items-center justify-between gap-2">
                 <div>
-                  <h2 className="font-heading text-xl font-extrabold text-[#0B1F4B]">
+                  <h2 className="font-heading text-lg font-extrabold text-[#0B1F4B] sm:text-xl">
                     Masuk ke SABDA
                   </h2>
                   <p className="mt-0.5 text-xs text-[#64708A]">
@@ -204,7 +204,7 @@ export default function LoginPage() {
                 </StatusBadge>
               </div>
 
-              <div className="mt-5 space-y-2 rounded-2xl border border-[#DCE6F7] bg-[#F7FAFF] p-3">
+              <div className="mt-3.5 space-y-2 rounded-2xl border border-[#DCE6F7] bg-[#F7FAFF] p-2.5 sm:mt-5 sm:p-3">
                 <div className="flex items-center gap-1.5 text-[11px] font-semibold text-[#0B1F4B]">
                   <Users className="size-3.5 text-[#1545AB]" />
                   <span>Pilih cepat akun pameran:</span>
@@ -242,8 +242,8 @@ export default function LoginPage() {
                 </div>
               </div>
 
-              <form onSubmit={handleSubmit(onSubmit)} className="mt-5 space-y-4">
-                <div className="space-y-1.5">
+              <form onSubmit={handleSubmit(onSubmit)} className="mt-3.5 space-y-3 sm:mt-5 sm:space-y-4">
+                <div className="space-y-1">
                   <Label
                     htmlFor="email"
                     className="text-xs font-semibold text-[#0B1F4B]"
@@ -256,7 +256,7 @@ export default function LoginPage() {
                       id="email"
                       type="email"
                       autoComplete="email"
-                      className="h-11 rounded-xl border-[#DCE6F7] bg-[#F9FBFF] pl-9 text-sm text-[#0B1F4B] focus:bg-white"
+                      className="h-10 rounded-xl border-[#DCE6F7] bg-[#F9FBFF] pl-9 text-sm text-[#0B1F4B] focus:bg-white sm:h-11"
                       {...register("email")}
                     />
                   </div>
@@ -267,7 +267,7 @@ export default function LoginPage() {
                   )}
                 </div>
 
-                <div className="space-y-1.5">
+                <div className="space-y-1">
                   <Label
                     htmlFor="password"
                     className="text-xs font-semibold text-[#0B1F4B]"
@@ -280,7 +280,7 @@ export default function LoginPage() {
                       id="password"
                       type={showPass ? "text" : "password"}
                       autoComplete="current-password"
-                      className="h-11 rounded-xl border-[#DCE6F7] bg-[#F9FBFF] pl-9 pr-10 text-sm text-[#0B1F4B] focus:bg-white"
+                      className="h-10 rounded-xl border-[#DCE6F7] bg-[#F9FBFF] pl-9 pr-10 text-sm text-[#0B1F4B] focus:bg-white sm:h-11"
                       {...register("password")}
                     />
                     <button
@@ -325,60 +325,39 @@ export default function LoginPage() {
                 <Button
                   type="submit"
                   disabled={submitting}
-                  className="btn-grad mt-2 h-11 w-full rounded-xl text-sm font-bold"
+                  className="btn-grad mt-1 h-10 w-full rounded-xl text-sm font-bold sm:mt-2 sm:h-11"
                 >
                   {submitting ? "Memverifikasi Akun..." : "Masuk ke Dashboard"}
                 </Button>
               </form>
             </div>
 
-            {/* Compact SABDA Highlights (Mobile only, below login so form stays 1-screen without scroll) */}
-            <div className="mt-3 space-y-2.5 lg:hidden">
+            {/* Compact SABDA Highlights (Mobile only, fits 1 exact screen without scroll) */}
+            <div className="mt-2.5 lg:hidden">
               <div className="grid grid-cols-3 gap-2">
                 {TRUST_CARDS.slice(1).map((card) => {
                   const Icon = card.icon;
                   return (
                     <div
                       key={`${card.top}-${card.bottom}`}
-                      className="flex flex-col items-center rounded-2xl border border-[#DCE6F7] bg-white/90 px-2 py-2.5 text-center shadow-2xs"
+                      className="flex flex-col items-center rounded-2xl border border-[#DCE6F7] bg-white/90 px-2 py-2 text-center shadow-2xs"
                     >
-                      <div className="flex size-7 items-center justify-center rounded-lg bg-[#E8F2FF] text-[#1545AB]">
+                      <div className="flex size-6 items-center justify-center rounded-lg bg-[#E8F2FF] text-[#1545AB]">
                         <Icon className="size-3.5" />
                       </div>
-                      <p className="mt-1.5 text-[11px] font-bold leading-tight text-[#0B1F4B]">
+                      <p className="mt-1 text-[11px] font-bold leading-tight text-[#0B1F4B]">
                         {card.bottom}
                       </p>
                     </div>
                   );
                 })}
               </div>
-
-              <div className="flex items-center gap-3 rounded-2xl border border-[#DCE6F7] bg-white/90 px-3.5 py-2.5 shadow-2xs">
-                <img
-                  src="/images/sabda-device.jpg"
-                  alt="Perangkat SABDA ESP32-S3"
-                  className="size-10 shrink-0 rounded-xl border border-[#DCE6F7] bg-[#F7FAFF] object-cover"
-                />
-                <div className="min-w-0 flex-1">
-                  <div className="flex items-center justify-between gap-2">
-                    <p className="truncate font-heading text-xs font-bold text-[#0B1F4B]">
-                      Akses Keluarga dan Admin
-                    </p>
-                    <StatusBadge variant="live" className="shrink-0 text-[10px]">
-                      PostgreSQL Auth
-                    </StatusBadge>
-                  </div>
-                  <p className="mt-0.5 truncate text-[11px] text-[#64708A]">
-                    Suami (Admin Rumah) dan Istri dengan log aktivitas otomatis.
-                  </p>
-                </div>
-              </div>
             </div>
           </div>
         </div>
       </main>
 
-      <footer className="relative z-10 mx-auto w-full max-w-6xl px-4 pb-5 text-center text-xs text-[#64708A]">
+      <footer className="relative z-10 mx-auto w-full max-w-6xl px-4 pb-3 text-center text-[11px] text-[#64708A] sm:pb-5 sm:text-xs">
         SABDA Smart AI-Based Device Assistant, Kelompok 3 Prodi Sistem Informasi UINSA
       </footer>
     </div>
