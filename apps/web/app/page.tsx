@@ -473,7 +473,7 @@ export default function LandingPage() {
                 return (
                   <div
                     key={pillar.title}
-                    className="flex flex-col items-start gap-2 rounded-xl bg-[#F8FBFF] p-2.5 sm:flex-row sm:items-center sm:gap-3 sm:bg-transparent sm:p-0"
+                    className="flex flex-col items-center gap-2 rounded-xl bg-[#F8FBFF] p-3 text-center sm:flex-row sm:items-center sm:gap-3 sm:bg-transparent sm:p-0 sm:text-left"
                   >
                     <div
                       className={`flex size-9 shrink-0 items-center justify-center rounded-xl sm:size-10 ${pillar.tint}`}

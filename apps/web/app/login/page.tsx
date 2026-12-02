@@ -188,7 +188,7 @@ export default function LoginPage() {
 
           {/* Right Clean Login Card (5 cols, full column width, balanced) */}
           <div className="w-full lg:col-span-5">
-            <div className="sabda-panel p-6 sm:p-8">
+            <div className="sabda-panel p-5 sm:p-8">
               <div className="flex items-center justify-between gap-2">
                 <div>
                   <h2 className="font-heading text-xl font-extrabold text-[#0B1F4B]">
@@ -330,6 +330,49 @@ export default function LoginPage() {
                   {submitting ? "Memverifikasi Akun..." : "Masuk ke Dashboard"}
                 </Button>
               </form>
+            </div>
+
+            {/* Compact SABDA Highlights (Mobile only, below login so form stays 1-screen without scroll) */}
+            <div className="mt-3 space-y-2.5 lg:hidden">
+              <div className="grid grid-cols-3 gap-2">
+                {TRUST_CARDS.slice(1).map((card) => {
+                  const Icon = card.icon;
+                  return (
+                    <div
+                      key={`${card.top}-${card.bottom}`}
+                      className="flex flex-col items-center rounded-2xl border border-[#DCE6F7] bg-white/90 px-2 py-2.5 text-center shadow-2xs"
+                    >
+                      <div className="flex size-7 items-center justify-center rounded-lg bg-[#E8F2FF] text-[#1545AB]">
+                        <Icon className="size-3.5" />
+                      </div>
+                      <p className="mt-1.5 text-[11px] font-bold leading-tight text-[#0B1F4B]">
+                        {card.bottom}
+                      </p>
+                    </div>
+                  );
+                })}
+              </div>
+
+              <div className="flex items-center gap-3 rounded-2xl border border-[#DCE6F7] bg-white/90 px-3.5 py-2.5 shadow-2xs">
+                <img
+                  src="/images/sabda-device.jpg"
+                  alt="Perangkat SABDA ESP32-S3"
+                  className="size-10 shrink-0 rounded-xl border border-[#DCE6F7] bg-[#F7FAFF] object-cover"
+                />
+                <div className="min-w-0 flex-1">
+                  <div className="flex items-center justify-between gap-2">
+                    <p className="truncate font-heading text-xs font-bold text-[#0B1F4B]">
+                      Akses Keluarga dan Admin
+                    </p>
+                    <StatusBadge variant="live" className="shrink-0 text-[10px]">
+                      PostgreSQL Auth
+                    </StatusBadge>
+                  </div>
+                  <p className="mt-0.5 truncate text-[11px] text-[#64708A]">
+                    Suami (Admin Rumah) dan Istri dengan log aktivitas otomatis.
+                  </p>
+                </div>
+              </div>
             </div>
           </div>
         </div>
