@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import {
   FALLBACK_ACCOUNTS,
+  getDemoPassword,
   getGatewayBaseUrl,
   SESSION_COOKIE_NAME,
   SESSION_COOKIE_OPTIONS,
@@ -53,7 +54,8 @@ export async function POST(req: Request) {
     // Zero-error fallback jika PostgreSQL / gateway belum menyala
     if (!user && !backendReachable) {
       const match = FALLBACK_ACCOUNTS.find(
-        (acc) => acc.email === email && acc.password === password
+        (acc) =>
+          acc.email === email && getDemoPassword(acc.email) === password
       );
       if (!match) {
         return NextResponse.json(

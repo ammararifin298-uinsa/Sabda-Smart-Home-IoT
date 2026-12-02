@@ -7,7 +7,10 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import {
   Bell,
+  Eye,
+  EyeOff,
   Info,
+  KeyRound,
   Plus,
   Shield,
   Sliders,
@@ -58,6 +61,66 @@ export default function SettingsPage() {
   const [newEmail, setNewEmail] = useState("");
   const [newPassword, setNewPassword] = useState("sabda123");
   const [savingUser, setSavingUser] = useState(false);
+
+  // State Ganti Kata Sandi (berfungsi di Mode Live PostgreSQL maupun Mode Demo)
+  const [currentPass, setCurrentPass] = useState("");
+  const [nextPass, setNextPass] = useState("");
+  const [confirmPass, setConfirmPass] = useState("");
+  const [showCurrentPass, setShowCurrentPass] = useState(false);
+  const [showNextPass, setShowNextPass] = useState(false);
+  const [savingPassword, setSavingPassword] = useState(false);
+
+  const handleChangePassword = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!currentPass || !nextPass || !confirmPass) {
+      toast.error("Semua kolom kata sandi wajib diisi.");
+      return;
+    }
+    if (nextPass.length < 6) {
+      toast.error("Kata sandi baru minimal 6 karakter.");
+      return;
+    }
+    if (nextPass !== confirmPass) {
+      toast.error("Konfirmasi kata sandi baru tidak cocok.");
+      return;
+    }
+    setSavingPassword(true);
+    try {
+      const res = await fetch("/api/auth/password", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({
+          currentPassword: currentPass,
+          newPassword: nextPass,
+          confirmPassword: confirmPass,
+        }),
+      });
+      const data = (await res.json().catch(() => ({}))) as {
+        ok?: boolean;
+        mode?: "postgres" | "demo";
+        message?: string;
+        error?: string;
+      };
+      if (!res.ok) {
+        toast.error(data.error || "Gagal mengganti kata sandi.");
+        return;
+      }
+      toast.success("Kata sandi berhasil diperbarui", {
+        description:
+          data.message ||
+          (data.mode === "postgres"
+            ? "Tersimpan langsung di database PostgreSQL."
+            : "Tersimpan pada sesi Mode Demo aktif."),
+      });
+      setCurrentPass("");
+      setNextPass("");
+      setConfirmPass("");
+    } catch {
+      toast.error("Terjadi kesalahan saat memperbarui kata sandi.");
+    } finally {
+      setSavingPassword(false);
+    }
+  };
 
   const loadUsers = useCallback(async () => {
     try {
@@ -177,35 +240,36 @@ export default function SettingsPage() {
         </div>
       </div>
 
-      {/* 5 Settings Tabs (single-line scrollable bar on mobile) */}
+      {/* 5 Settings Tabs (grid 3 kolom di mobile agar tidak terpotong & tanpa scroll horizontal) */}
       <Tabs defaultValue="profil" className="space-y-5">
-        <TabsList className="flex h-auto w-full flex-nowrap justify-start gap-1 overflow-x-auto rounded-2xl border border-[#E4E9F2] bg-white p-1.5">
-          <TabsTrigger value="profil" className="shrink-0 rounded-xl text-xs gap-1.5 px-3 py-2">
-            <User className="size-3.5" />
-            Profil
+        <TabsList className="grid h-auto w-full grid-cols-3 gap-1.5 rounded-2xl border border-[#E4E9F2] bg-white p-1.5 sm:inline-flex sm:w-auto sm:flex-nowrap sm:justify-start sm:gap-1">
+          <TabsTrigger value="profil" className="justify-center rounded-xl text-xs gap-1.5 px-2.5 py-2 sm:px-3">
+            <User className="size-3.5 shrink-0" />
+            <span>Profil</span>
           </TabsTrigger>
-          <TabsTrigger value="akun" className="shrink-0 rounded-xl text-xs gap-1.5 px-3 py-2">
-            <Shield className="size-3.5" />
-            Akun
+          <TabsTrigger value="akun" className="justify-center rounded-xl text-xs gap-1.5 px-2.5 py-2 sm:px-3">
+            <Shield className="size-3.5 shrink-0" />
+            <span>Akun</span>
           </TabsTrigger>
-          <TabsTrigger value="preferensi" className="shrink-0 rounded-xl text-xs gap-1.5 px-3 py-2">
-            <Sliders className="size-3.5" />
-            Preferensi
+          <TabsTrigger value="preferensi" className="justify-center rounded-xl text-xs gap-1.5 px-2.5 py-2 sm:px-3">
+            <Sliders className="size-3.5 shrink-0" />
+            <span>Preferensi</span>
           </TabsTrigger>
-          <TabsTrigger value="notifikasi" className="shrink-0 rounded-xl text-xs gap-1.5 px-3 py-2">
-            <Bell className="size-3.5" />
-            Notifikasi
+          <TabsTrigger value="notifikasi" className="justify-center rounded-xl text-xs gap-1.5 px-2.5 py-2 sm:px-3">
+            <Bell className="size-3.5 shrink-0" />
+            <span>Notifikasi</span>
           </TabsTrigger>
-          <TabsTrigger value="tentang" className="shrink-0 rounded-xl text-xs gap-1.5 px-3 py-2">
-            <Info className="size-3.5" />
-            Tentang
+          <TabsTrigger value="tentang" className="justify-center rounded-xl text-xs gap-1.5 px-2.5 py-2 sm:px-3">
+            <Info className="size-3.5 shrink-0" />
+            <span>Tentang</span>
           </TabsTrigger>
         </TabsList>
 
         {/* Tab 1: Profil (Full-width balanced 2-column grid) */}
         <TabsContent value="profil">
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-            <div className="sabda-card p-5 sm:p-6 lg:col-span-7">
+            <div className="space-y-6 lg:col-span-7">
+              <div className="sabda-card p-5 sm:p-6">
               <div className="space-y-1">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <h3 className="font-heading text-base font-bold text-[#0B1F4B]">
@@ -274,6 +338,102 @@ export default function SettingsPage() {
                 Simpan Profil
               </Button>
             </form>
+              </div>
+
+              {/* Kartu Ganti Kata Sandi (Live PostgreSQL & Mode Demo) */}
+              <div className="sabda-card p-5 sm:p-6">
+                <div className="space-y-1">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <h3 className="inline-flex items-center gap-2 font-heading text-base font-bold text-[#0B1F4B]">
+                      <KeyRound className="size-4 text-[#1545AB]" />
+                      Ganti Kata Sandi
+                    </h3>
+                    <StatusBadge variant={user?.authMode === "postgres" ? "live" : "simulasi"}>
+                      {user?.authMode === "postgres" ? "PostgreSQL" : "Mode Demo"}
+                    </StatusBadge>
+                  </div>
+                  <p className="text-xs text-[#64708A]">
+                    Perbarui kata sandi akun aktif ({user?.email ?? settings.profileEmail}). Minimal 6 karakter.
+                  </p>
+                </div>
+
+                <form onSubmit={handleChangePassword} className="mt-4 space-y-3.5">
+                  <div className="space-y-1.5">
+                    <Label htmlFor="currentPass" className="text-xs font-semibold">
+                      Kata Sandi Saat Ini
+                    </Label>
+                    <div className="relative">
+                      <Input
+                        id="currentPass"
+                        type={showCurrentPass ? "text" : "password"}
+                        value={currentPass}
+                        onChange={(e) => setCurrentPass(e.target.value)}
+                        placeholder="Masukkan kata sandi saat ini"
+                        autoComplete="current-password"
+                        className="h-10 rounded-[10px] pr-10"
+                      />
+                      <button
+                        type="button"
+                        onClick={() => setShowCurrentPass((v) => !v)}
+                        aria-label={showCurrentPass ? "Sembunyikan kata sandi" : "Tampilkan kata sandi"}
+                        className="absolute right-2.5 top-1/2 -translate-y-1/2 rounded-md p-1 text-[#64708A] hover:text-[#0B1F4B]"
+                      >
+                        {showCurrentPass ? <EyeOff className="size-4" /> : <Eye className="size-4" />}
+                      </button>
+                    </div>
+                  </div>
+
+                  <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
+                    <div className="space-y-1.5">
+                      <Label htmlFor="nextPass" className="text-xs font-semibold">
+                        Kata Sandi Baru
+                      </Label>
+                      <div className="relative">
+                        <Input
+                          id="nextPass"
+                          type={showNextPass ? "text" : "password"}
+                          value={nextPass}
+                          onChange={(e) => setNextPass(e.target.value)}
+                          placeholder="Minimal 6 karakter"
+                          autoComplete="new-password"
+                          className="h-10 rounded-[10px] pr-10"
+                        />
+                        <button
+                          type="button"
+                          onClick={() => setShowNextPass((v) => !v)}
+                          aria-label={showNextPass ? "Sembunyikan kata sandi baru" : "Tampilkan kata sandi baru"}
+                          className="absolute right-2.5 top-1/2 -translate-y-1/2 rounded-md p-1 text-[#64708A] hover:text-[#0B1F4B]"
+                        >
+                          {showNextPass ? <EyeOff className="size-4" /> : <Eye className="size-4" />}
+                        </button>
+                      </div>
+                    </div>
+
+                    <div className="space-y-1.5">
+                      <Label htmlFor="confirmPass" className="text-xs font-semibold">
+                        Konfirmasi Kata Sandi Baru
+                      </Label>
+                      <Input
+                        id="confirmPass"
+                        type={showNextPass ? "text" : "password"}
+                        value={confirmPass}
+                        onChange={(e) => setConfirmPass(e.target.value)}
+                        placeholder="Ulangi kata sandi baru"
+                        autoComplete="new-password"
+                        className="h-10 rounded-[10px]"
+                      />
+                    </div>
+                  </div>
+
+                  <Button
+                    type="submit"
+                    disabled={savingPassword}
+                    className="h-10 w-full sm:w-auto rounded-xl px-6 btn-grad"
+                  >
+                    {savingPassword ? "Menyimpan..." : "Perbarui Kata Sandi"}
+                  </Button>
+                </form>
+              </div>
             </div>
 
             {/* Right column: Ringkasan Sesi & Hak Akses RBAC */}

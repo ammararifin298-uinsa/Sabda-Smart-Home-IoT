@@ -320,6 +320,40 @@ app.delete("/api/auth/users/:id", async (req, res) => {
   res.json({ ok: true });
 });
 
+app.post("/api/auth/password", async (req, res) => {
+  const email = String(req.body?.email ?? "").trim().toLowerCase();
+  const currentPassword = String(req.body?.currentPassword ?? "");
+  const newPassword = String(req.body?.newPassword ?? "");
+
+  if (!email || !currentPassword || !newPassword) {
+    return res
+      .status(400)
+      .json({ error: "Kata sandi saat ini dan kata sandi baru wajib diisi." });
+  }
+  if (newPassword.length < 6) {
+    return res
+      .status(400)
+      .json({ error: "Kata sandi baru minimal 6 karakter." });
+  }
+
+  const r = await pool.query(
+    `SELECT id, password_hash FROM users WHERE LOWER(email) = $1 LIMIT 1`,
+    [email]
+  );
+  const row = r.rows[0];
+  if (!row || !verifyPassword(currentPassword, row.password_hash)) {
+    return res
+      .status(401)
+      .json({ error: "Kata sandi saat ini tidak cocok." });
+  }
+
+  await pool.query(`UPDATE users SET password_hash = $1 WHERE id = $2`, [
+    hashPassword(newPassword),
+    row.id,
+  ]);
+  res.json({ ok: true, mode: "postgres" });
+});
+
 initDb()
   .then(() => {
     app.listen(PORT, () =>

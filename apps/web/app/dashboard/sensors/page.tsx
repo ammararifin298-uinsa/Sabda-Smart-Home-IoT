@@ -37,12 +37,12 @@ import { formatDateTimeFull } from "@/lib/time";
 import type { SensorRange, SensorReading, SensorStatus } from "@/types/sabda";
 import { cn } from "@/lib/utils";
 
-const RANGES: { value: SensorRange; label: string }[] = [
-  { value: "1h", label: "1 Jam" },
-  { value: "6h", label: "6 Jam" },
-  { value: "24h", label: "24 Jam" },
-  { value: "7d", label: "7 Hari" },
-  { value: "30d", label: "30 Hari (+7H)" },
+const RANGES: { value: SensorRange; label: string; mobileLabel: string }[] = [
+  { value: "1h", label: "1 Jam", mobileLabel: "1 Jam" },
+  { value: "6h", label: "6 Jam", mobileLabel: "6 Jam" },
+  { value: "24h", label: "24 Jam", mobileLabel: "24 Jam" },
+  { value: "7d", label: "7 Hari", mobileLabel: "7 Hari" },
+  { value: "30d", label: "30 Hari (+7H)", mobileLabel: "30H (+7H)" },
 ];
 
 const PAGE_SIZE = 8;
@@ -156,9 +156,14 @@ export default function SensorMonitoringPage() {
           </p>
         </div>
 
-        {/* Filter Rentang Waktu */}
-        <div className="flex items-center gap-2 w-full sm:w-auto overflow-x-auto pb-0.5 sm:pb-0">
-          <div className="inline-flex w-max rounded-[10px] border border-[#E4E9F2] bg-white p-1">
+        {/* Filter Rentang Waktu (full-width centered di mobile) */}
+        <div className="w-full sm:w-auto">
+          <div
+            className={cn(
+              "grid w-full gap-0.5 rounded-[10px] border border-[#E4E9F2] bg-white p-1 sm:inline-flex sm:w-auto sm:gap-1",
+              backendConnected ? "grid-cols-4" : "grid-cols-5"
+            )}
+          >
             {RANGES.filter((r) => !backendConnected || r.value !== "30d").map((r) => (
               <button
                 key={r.value}
@@ -168,13 +173,14 @@ export default function SensorMonitoringPage() {
                   setPage(1);
                 }}
                 className={cn(
-                  "shrink-0 whitespace-nowrap rounded-lg px-2.5 py-1.5 text-xs font-medium transition-colors text-center sm:px-3",
+                  "flex items-center justify-center whitespace-nowrap rounded-lg px-1 py-1.5 text-center text-[11px] font-medium transition-colors sm:px-3 sm:text-xs",
                   range === r.value
                     ? "bg-[#1D5FFF] text-white"
                     : "text-[#64708A] hover:text-[#0B1F4B]"
                 )}
               >
-                {r.label}
+                <span className="sm:hidden">{r.mobileLabel}</span>
+                <span className="hidden sm:inline">{r.label}</span>
               </button>
             ))}
           </div>

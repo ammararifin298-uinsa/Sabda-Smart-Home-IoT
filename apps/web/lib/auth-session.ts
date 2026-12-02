@@ -39,6 +39,22 @@ export const FALLBACK_ACCOUNTS: Array<AuthUser & { password: string }> = [
   },
 ];
 
+// Penyimpanan sementara kata sandi khusus Mode Demo (tanpa PostgreSQL)
+const demoPasswordOverrides = new Map<string, string>();
+
+export function getDemoPassword(email: string): string | null {
+  const normalized = email.trim().toLowerCase();
+  if (demoPasswordOverrides.has(normalized)) {
+    return demoPasswordOverrides.get(normalized) ?? null;
+  }
+  const acc = FALLBACK_ACCOUNTS.find((a) => a.email === normalized);
+  return acc ? acc.password : null;
+}
+
+export function setDemoPassword(email: string, newPassword: string): void {
+  demoPasswordOverrides.set(email.trim().toLowerCase(), newPassword);
+}
+
 function base64UrlEncode(input: string | Buffer): string {
   return Buffer.from(input)
     .toString("base64")

@@ -564,13 +564,18 @@ export function DashboardShell({ children }: { children: React.ReactNode }) {
           <div className="mx-auto max-w-[1400px] space-y-4">
             {/* Banner status mode sumber data */}
             {dataSourceMode === "demo" ? (
-              <div className="flex flex-col gap-3 rounded-2xl border border-[#DDD6FE] bg-[#F8F6FF] px-4 py-3 text-xs text-[#4C3B99] sm:flex-row sm:items-center sm:justify-between">
-                <p className="leading-relaxed">
+              <div className="flex items-center justify-between gap-2.5 rounded-2xl border border-[#DDD6FE] bg-[#F8F6FF] px-3.5 py-2.5 text-xs text-[#4C3B99] sm:px-4 sm:py-3">
+                <p className="min-w-0 leading-snug sm:leading-relaxed">
                   <strong className="font-bold text-[#0B1F4B]">
                     Mode Demo aktif.
                   </strong>{" "}
-                  Tampilan sensor dan kontrol 3 lampu menggunakan simulasi lokal.
-                  Klik Coba Live untuk menyambungkan kembali ke ESP32 V1.
+                  <span className="sm:hidden">
+                    Simulasi lokal sensor dan 3 lampu aktif.
+                  </span>
+                  <span className="hidden sm:inline">
+                    Tampilan sensor dan kontrol 3 lampu menggunakan simulasi lokal.
+                    Klik Coba Live untuk menyambungkan kembali ke ESP32 V1.
+                  </span>
                 </p>
                 {canSwitchMode && (
                   <Button
@@ -578,7 +583,7 @@ export function DashboardShell({ children }: { children: React.ReactNode }) {
                     size="sm"
                     variant="outline"
                     onClick={() => setDataSourceMode("live")}
-                    className="h-8 shrink-0 self-end rounded-lg border-[#7C5CFF]/30 bg-white text-xs font-semibold text-[#0B1F4B] hover:bg-[#EFEAFF] sm:self-center"
+                    className="h-8 shrink-0 whitespace-nowrap rounded-lg border-[#7C5CFF]/30 bg-white px-2.5 text-[11px] font-semibold text-[#0B1F4B] hover:bg-[#EFEAFF] sm:px-3 sm:text-xs"
                   >
                     <RefreshCw className="mr-1.5 size-3.5" />
                     Coba Live
