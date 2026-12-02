@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, type ReactNode } from "react";
-import { useLottie } from "lottie-react";
+import { Lottie } from "lottie-react";
 import { annotate } from "rough-notation";
 import type { RoughAnnotationType } from "rough-notation/lib/model";
 import { VOICE_WAVE_LOTTIE } from "@/data/voice-wave-lottie";
@@ -141,15 +141,13 @@ export function RoughHighlight({
  * Local offline-safe Lottie AI Voice Wave decoration.
  */
 export function SabdaVoiceLottie({ className = "h-6 w-10" }: { className?: string }) {
-  const { View } = useLottie({
-    animationData: VOICE_WAVE_LOTTIE,
-    loop: true,
-    autoplay: true,
-  });
-
   return (
-    <span className={`inline-flex shrink-0 items-center ${className}`} aria-hidden="true">
-      {View}
-    </span>
+    <Lottie
+      src={VOICE_WAVE_LOTTIE}
+      autoplay
+      loop
+      aria-hidden="true"
+      className={`inline-block shrink-0 ${className}`}
+    />
   );
 }
