@@ -832,12 +832,12 @@ export default function LandingPage() {
             </article>
           </div>
 
-          {/* 5 Kartu Anggota Kelompok 3 (3 atas + 2 bawah rata tengah di desktop, 2 kolom di mobile) */}
-          <div className="flex flex-wrap justify-center gap-3.5 sm:gap-5">
+          {/* 5 Kartu Anggota Kelompok 3 (1 baris 5 kolom sejajar di desktop, 2+2+1 rata tengah di mobile) */}
+          <div className="flex flex-wrap justify-center gap-3.5 sm:gap-4 lg:grid lg:grid-cols-5">
             {TEAM_MEMBERS.map((member) => (
               <article
                 key={member.nim}
-                className="sabda-card-interactive flex w-[calc(50%-0.45rem)] flex-col overflow-hidden sm:w-[calc(33.333%-0.9rem)]"
+                className="sabda-card-interactive flex w-[calc(50%-0.45rem)] flex-col overflow-hidden sm:w-[calc(33.333%-0.75rem)] lg:w-full"
               >
                 <div className="aspect-square w-full overflow-hidden border-b border-[#E4EBF7] bg-white p-2 pb-0">
                   <img
@@ -846,17 +846,17 @@ export default function LandingPage() {
                     className="h-full w-full object-contain object-bottom"
                   />
                 </div>
-                <div className="flex flex-1 flex-col items-center p-3.5 text-center sm:p-5">
+                <div className="flex flex-1 flex-col items-center p-3.5 text-center sm:p-4">
                   <span className="rounded-full border border-[#CFE0F8] bg-[#EEF5FF] px-2.5 py-0.5 text-[10px] font-bold text-[#1046A8]">
                     Kelompok 3
                   </span>
-                  <h3 className="mt-2 font-heading text-xs font-bold leading-snug text-[#0B1F4B] sm:text-base">
+                  <h3 className="mt-2 font-heading text-xs font-bold leading-snug text-[#0B1F4B] sm:text-[13px]">
                     {member.name}
                   </h3>
-                  <p className="mt-1 text-[11px] font-semibold text-[#1545AB] sm:text-xs">
+                  <p className="mt-1 text-[11px] font-semibold text-[#1545AB]">
                     NIM {member.nim}
                   </p>
-                  <div className="mt-2 space-y-0.5 text-[10px] text-[#4B587A] sm:text-xs">
+                  <div className="mt-1.5 space-y-0.5 text-[10px] leading-snug text-[#4B587A] sm:text-[11px]">
                     <p className="font-medium text-[#0B1F4B]">
                       Kelas {member.kelas} | Angkatan {member.angkatan}
                     </p>
