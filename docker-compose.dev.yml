@@ -1,0 +1,42 @@
+# Dimuat otomatis oleh `docker compose up`. Hot reload: ubah kode di host, service restart sendiri.
+# Untuk mode tanpa hot reload (mirip produksi): docker compose -f docker-compose.yml up --build
+x-dev: &dev
+  command: ["npx", "tsx", "watch", "src/index.ts"]
+
+services:
+  gateway:
+    <<: *dev
+    volumes:
+      - ./services/gateway/src:/app/services/gateway/src
+      - ./packages/contracts/src:/app/packages/contracts/src
+  telemetry-service:
+    <<: *dev
+    volumes:
+      - ./services/telemetry-service/src:/app/services/telemetry-service/src
+      - ./packages/contracts/src:/app/packages/contracts/src
+  relay-command-service:
+    <<: *dev
+    volumes:
+      - ./services/relay-command-service/src:/app/services/relay-command-service/src
+      - ./packages/contracts/src:/app/packages/contracts/src
+  device-service:
+    <<: *dev
+    volumes:
+      - ./services/device-service/src:/app/services/device-service/src
+      - ./packages/contracts/src:/app/packages/contracts/src
+  activity-service:
+    <<: *dev
+    volumes:
+      - ./services/activity-service/src:/app/services/activity-service/src
+      - ./packages/contracts/src:/app/packages/contracts/src
+  web:
+    command: ["npx", "next", "dev", "--webpack", "--hostname", "0.0.0.0", "--port", "3000"]
+    environment:
+      NODE_ENV: development
+      WATCHPACK_POLLING: "true"
+      WATCHPACK_POLLING_INTERVAL: "2000"
+      CHOKIDAR_USEPOLLING: "true"
+    volumes:
+      - ./apps/web:/app
+      - /app/node_modules
+      - /app/.next

@@ -1,0 +1,104 @@
+# Jalankan: docker compose up --build
+# docker-compose.override.yml (otomatis dimuat) menambah hot reload untuk development.
+name: sabda
+
+x-service: &service
+  restart: unless-stopped
+  networks: [sabda]
+
+services:
+  postgres:
+    <<: *service
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-sabda}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-sabda_secret}
+      POSTGRES_DB: ${POSTGRES_DB:-sabda}
+    ports: ["5432:5432"]
+    volumes:
+      - sabda_pgdata:/var/lib/postgresql/data
+      - ./db/init.sql:/docker-entrypoint-initdb.d/01-init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-sabda} -d ${POSTGRES_DB:-sabda}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  gateway:
+    <<: *service
+    build: { context: ., dockerfile: services/gateway/Dockerfile }
+    ports: ["4000:4000"]
+    environment:
+      PORT: 4000
+      CORS_ORIGIN: ${CORS_ORIGIN:-http://localhost:3000}
+      TELEMETRY_SERVICE_URL: http://telemetry-service:4001
+      RELAY_SERVICE_URL: http://relay-command-service:4002
+      DEVICE_SERVICE_URL: http://device-service:4003
+      ACTIVITY_SERVICE_URL: http://activity-service:4004
+    depends_on: [telemetry-service, relay-command-service, device-service, activity-service]
+
+  telemetry-service:
+    <<: *service
+    build: { context: ., dockerfile: services/telemetry-service/Dockerfile }
+    ports: ["4001:4001"]
+    environment:
+      PORT: 4001
+      DEFAULT_DEVICE_ID: ${DEFAULT_DEVICE_ID:-sabda-node-01}
+      DATABASE_URL: ${DATABASE_URL:-postgres://sabda:sabda_secret@postgres:5432/sabda}
+      DEVICE_SERVICE_URL: http://device-service:4003
+      RELAY_SERVICE_URL: http://relay-command-service:4002
+      ACTIVITY_SERVICE_URL: http://activity-service:4004
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  relay-command-service:
+    <<: *service
+    build: { context: ., dockerfile: services/relay-command-service/Dockerfile }
+    ports: ["4002:4002"]
+    environment:
+      PORT: 4002
+      DEFAULT_DEVICE_ID: ${DEFAULT_DEVICE_ID:-sabda-node-01}
+      DATABASE_URL: ${DATABASE_URL:-postgres://sabda:sabda_secret@postgres:5432/sabda}
+      ACTIVITY_SERVICE_URL: http://activity-service:4004
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  device-service:
+    <<: *service
+    build: { context: ., dockerfile: services/device-service/Dockerfile }
+    ports: ["4003:4003"]
+    environment:
+      PORT: 4003
+      DEV_DEVICE_TOKEN: ${DEV_DEVICE_TOKEN:-ganti-dengan-token-acak-panjang}
+      DEFAULT_DEVICE_ID: ${DEFAULT_DEVICE_ID:-sabda-node-01}
+      DATABASE_URL: ${DATABASE_URL:-postgres://sabda:sabda_secret@postgres:5432/sabda}
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  activity-service:
+    <<: *service
+    build: { context: ., dockerfile: services/activity-service/Dockerfile }
+    ports: ["4004:4004"]
+    environment:
+      PORT: 4004
+      DATABASE_URL: ${DATABASE_URL:-postgres://sabda:sabda_secret@postgres:5432/sabda}
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  web:
+    <<: *service
+    build: { context: ./apps/web }
+    ports: ["3000:3000"]
+    environment:
+      NEXT_PUBLIC_API_URL: http://localhost:4000
+      INTERNAL_API_URL: http://gateway:4000
+
+networks:
+  sabda:
+
+volumes:
+  sabda_pgdata:

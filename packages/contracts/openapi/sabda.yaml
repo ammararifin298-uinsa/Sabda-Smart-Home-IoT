@@ -1,0 +1,74 @@
+openapi: 3.0.3
+info:
+  title: SABDA API (usulan)
+  version: 0.1.0
+  description: Usulan kontrak. Belum diimplementasikan di firmware. Lihat src/index.ts untuk tipe.
+servers:
+  - url: http://localhost:4000
+paths:
+  /api/telemetry:
+    post:
+      summary: V1 mengirim telemetri, respons membawa perintah tertunda
+      parameters:
+        - in: header
+          name: X-Device-Token
+          required: true
+          schema: { type: string }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            example:
+              device_id: sabda-node-01
+              rssi: -60
+              uptime_s: 1234
+              event: periodik
+              sensor: { status: ok, suhu: 29.4, lembap: 63 }
+              lampu: { ruang_tamu: true, kamar: false, dapur: false }
+              ack: [12]
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              example:
+                server_time: "2026-11-27T21:50:00+07:00"
+                perintah: [{ id: 12, lampu: kamar, nyala: true }]
+        "401": { description: Token tidak valid }
+  /api/telemetry/latest:
+    get:
+      summary: Pembacaan terakhir + status sensor (disconnected bila >30 dtk)
+      parameters:
+        - { in: query, name: device_id, schema: { type: string } }
+      responses: { "200": { description: OK } }
+  /api/telemetry/history:
+    get:
+      summary: Riwayat untuk grafik
+      parameters:
+        - { in: query, name: device_id, schema: { type: string } }
+        - { in: query, name: range, schema: { type: string, enum: ["1h", "6h", "24h", "7d"] } }
+      responses: { "200": { description: OK } }
+  /api/relay:
+    post:
+      summary: Dashboard mengantre perintah lampu
+      requestBody:
+        content:
+          application/json:
+            example: { lampu: kamar, nyala: true }
+      responses: { "201": { description: Dibuat } }
+  /api/relay/commands:
+    get:
+      summary: Daftar perintah dan statusnya
+      responses: { "200": { description: OK } }
+  /api/devices:
+    get:
+      summary: Daftar perangkat
+      responses: { "200": { description: OK } }
+  /api/activity:
+    get:
+      summary: Riwayat aktivitas
+      parameters:
+        - { in: query, name: category, schema: { type: string } }
+        - { in: query, name: q, schema: { type: string } }
+        - { in: query, name: limit, schema: { type: integer } }
+      responses: { "200": { description: OK } }

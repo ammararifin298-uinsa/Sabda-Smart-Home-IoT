@@ -1,0 +1,21 @@
+# Dependencies & build outputs
+node_modules/
+dist/
+.next/
+*.log
+.DS_Store
+Thumbs.db
+
+# Environment & hardware secrets (NEVER commit)
+.env
+.env.*
+!.env.example
+firmware/**/secrets.h
+
+# Non-essential local reference & AI tooling files
+contoh ui/
+.agents/
+skills-lock.json
+apps/web/AGENTS.md
+docs/ANTIGRAVITY_PROMPT.md
+docs/open-questions.md
