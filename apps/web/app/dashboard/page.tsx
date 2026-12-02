@@ -278,23 +278,23 @@ export default function DashboardOverviewPage() {
       <div className="stagger grid grid-cols-1 gap-6 xl:grid-cols-12">
         {/* Miniatur Rumah SABDA */}
         <section className="sabda-card p-5 sm:p-6 xl:col-span-7 flex flex-col gap-5">
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <div className="flex items-center gap-2.5">
-              <div className="flex size-9 items-center justify-center rounded-xl bg-[#EEF4FF] text-[#1D5FFF]">
+          <div className="flex items-start justify-between gap-3 sm:items-center">
+            <div className="flex min-w-0 items-center gap-2.5">
+              <div className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-[#EEF4FF] text-[#1D5FFF]">
                 <Radio className="size-4" />
               </div>
-              <div>
-                <h3 className="font-heading text-base font-bold text-[#0B1F4B]">
+              <div className="min-w-0">
+                <h3 className="font-heading text-sm sm:text-base font-bold text-[#0B1F4B]">
                   Miniatur Rumah SABDA
                 </h3>
-                <p className="text-xs text-[#64708A]">
-                  Kontrol 3 lampu ruangan terhubung ke shared state ESP32 V1.
+                <p className="text-[11px] sm:text-xs text-[#64708A]">
+                  Kontrol 3 lampu LED ESP32 V1.
                 </p>
               </div>
             </div>
             <Link
               href="/dashboard/control"
-              className="inline-flex items-center gap-1 text-xs font-semibold text-[#1D5FFF] hover:underline"
+              className="inline-flex shrink-0 whitespace-nowrap items-center rounded-full border border-[#DCE8FA] bg-[#F5F9FF] px-3 py-1.5 text-[11px] sm:text-xs font-semibold text-[#1545AB] transition-colors hover:bg-[#EAF1FF]"
             >
               Kontrol Lengkap
             </Link>

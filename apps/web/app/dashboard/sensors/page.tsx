@@ -116,7 +116,7 @@ export default function SensorMonitoringPage() {
     { label: string; variant: "success" | "warning" | "danger"; desc: string }
   > = {
     ok: {
-      label: "Normal (ok)",
+      label: "Normal",
       variant: "success",
       desc: "Sensor DHT22 pada ESP32 V1 mengirim pembacaan stabil tiap 5 detik.",
     },
@@ -126,7 +126,7 @@ export default function SensorMonitoringPage() {
       desc: "Node ESP32 V1 terhubung, namun pembacaan DHT22 mengembalikan status error.",
     },
     disconnected: {
-      label: "Terputus (disconnected)",
+      label: "Terputus",
       variant: "danger",
       desc: "Telemetri dari ESP32 V1 berhenti melebihi ambang 30 detik.",
     },
@@ -338,8 +338,8 @@ export default function SensorMonitoringPage() {
 
       {/* Paginated Reading History Table */}
       <section className="sabda-card overflow-hidden">
-        <div className="flex flex-col gap-2 border-b border-[#E4E9F2] p-5 sm:flex-row sm:items-center sm:justify-between">
-          <div>
+        <div className="flex items-start justify-between gap-3 border-b border-[#E4E9F2] p-4 sm:items-center sm:p-5">
+          <div className="min-w-0">
             <h3 className="font-heading text-base font-bold text-[#0B1F4B]">
               Riwayat Pembacaan Sensor
             </h3>
@@ -348,15 +348,15 @@ export default function SensorMonitoringPage() {
               {RANGES.find((r) => r.value === range)?.label}.
             </p>
           </div>
-          <div className="flex items-center gap-2">
+          <div className="flex shrink-0 items-center gap-2">
             <Button
               variant="outline"
               size="sm"
-              className="rounded-[10px] text-xs"
+              className="h-8 rounded-[10px] px-2.5 text-xs sm:px-3"
               onClick={retrySensorSync}
             >
               <RefreshCw className="mr-1.5 size-3.5" />
-              Perbarui
+              Muat Ulang
             </Button>
           </div>
         </div>
@@ -500,18 +500,18 @@ export default function SensorMonitoringPage() {
             </div>
 
             {/* Pagination Footer */}
-            <div className="flex items-center justify-between border-t border-[#E4E9F2] px-5 py-3 text-xs text-[#64708A]">
+            <div className="flex flex-col items-center gap-3 border-t border-[#E4E9F2] px-4 py-3.5 text-xs text-[#64708A] sm:flex-row sm:justify-between sm:px-5">
               <span>
                 Halaman <strong className="text-[#0B1F4B]">{safePage}</strong>{" "}
                 dari <strong className="text-[#0B1F4B]">{totalPages}</strong>
               </span>
-              <div className="flex items-center gap-2">
+              <div className="grid w-full grid-cols-2 gap-2 sm:flex sm:w-auto sm:items-center">
                 <Button
                   variant="outline"
                   size="sm"
                   disabled={safePage <= 1}
                   onClick={() => setPage((p) => Math.max(1, p - 1))}
-                  className="h-8 rounded-[10px]"
+                  className="h-9 rounded-[10px] sm:h-8"
                 >
                   <ChevronLeft className="mr-1 size-3.5" />
                   Sebelumnya
@@ -521,7 +521,7 @@ export default function SensorMonitoringPage() {
                   size="sm"
                   disabled={safePage >= totalPages}
                   onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
-                  className="h-8 rounded-[10px]"
+                  className="h-9 rounded-[10px] sm:h-8"
                 >
                   Berikutnya
                   <ChevronRight className="ml-1 size-3.5" />

@@ -336,8 +336,9 @@ export function DashboardShell({ children }: { children: React.ReactNode }) {
             </Sheet>
 
             <div className="min-w-0">
-              <h1 className="truncate font-heading text-lg font-extrabold text-[#0B1F4B] sm:text-[28px]">
-                {currentNav.pageTitle}
+              <h1 className="truncate font-heading text-base font-extrabold text-[#0B1F4B] sm:text-[28px]">
+                <span className="sm:hidden">{currentNav.mobileTitle}</span>
+                <span className="hidden sm:inline">{currentNav.pageTitle}</span>
               </h1>
               <p className="mt-0.5 hidden truncate text-sm text-[#4B587A] sm:block">
                 {currentNav.pageSubtitle}
