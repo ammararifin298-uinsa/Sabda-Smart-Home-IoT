@@ -240,26 +240,26 @@ export default function SettingsPage() {
         </div>
       </div>
 
-      {/* 5 Settings Tabs (grid 3 kolom di mobile dengan tinggi otomatis penuh) */}
+      {/* 5 Settings Tabs (3 atas + 2 bawah rata tengah simetris di mobile) */}
       <Tabs defaultValue="profil" className="space-y-5">
-        <TabsList className="grid !h-auto w-full grid-cols-3 gap-1.5 rounded-2xl border border-[#E4E9F2] bg-white p-1.5 sm:inline-flex sm:w-auto sm:flex-nowrap sm:justify-start sm:gap-1">
-          <TabsTrigger value="profil" className="h-9 justify-center rounded-xl text-xs gap-1.5 px-2.5 data-active:bg-[#EEF4FF] data-active:text-[#1545AB] data-active:shadow-none sm:px-3">
+        <TabsList className="grid !h-auto w-full grid-cols-6 gap-1.5 rounded-2xl border border-[#E4E9F2] bg-white p-1.5 sm:inline-flex sm:w-auto sm:flex-nowrap sm:justify-start sm:gap-1">
+          <TabsTrigger value="profil" className="col-span-2 h-9 justify-center rounded-xl text-xs gap-1.5 px-2.5 data-active:bg-[#EEF4FF] data-active:text-[#1545AB] data-active:shadow-none sm:col-span-1 sm:px-3">
             <User className="size-3.5 shrink-0" />
             <span>Profil</span>
           </TabsTrigger>
-          <TabsTrigger value="akun" className="h-9 justify-center rounded-xl text-xs gap-1.5 px-2.5 data-active:bg-[#EEF4FF] data-active:text-[#1545AB] data-active:shadow-none sm:px-3">
+          <TabsTrigger value="akun" className="col-span-2 h-9 justify-center rounded-xl text-xs gap-1.5 px-2.5 data-active:bg-[#EEF4FF] data-active:text-[#1545AB] data-active:shadow-none sm:col-span-1 sm:px-3">
             <Shield className="size-3.5 shrink-0" />
             <span>Akun</span>
           </TabsTrigger>
-          <TabsTrigger value="preferensi" className="h-9 justify-center rounded-xl text-xs gap-1.5 px-2.5 data-active:bg-[#EEF4FF] data-active:text-[#1545AB] data-active:shadow-none sm:px-3">
+          <TabsTrigger value="preferensi" className="col-span-2 h-9 justify-center rounded-xl text-xs gap-1.5 px-2.5 data-active:bg-[#EEF4FF] data-active:text-[#1545AB] data-active:shadow-none sm:col-span-1 sm:px-3">
             <Sliders className="size-3.5 shrink-0" />
             <span>Preferensi</span>
           </TabsTrigger>
-          <TabsTrigger value="notifikasi" className="h-9 justify-center rounded-xl text-xs gap-1.5 px-2.5 data-active:bg-[#EEF4FF] data-active:text-[#1545AB] data-active:shadow-none sm:px-3">
+          <TabsTrigger value="notifikasi" className="col-span-2 col-start-2 h-9 justify-center rounded-xl text-xs gap-1.5 px-2.5 data-active:bg-[#EEF4FF] data-active:text-[#1545AB] data-active:shadow-none sm:col-span-1 sm:col-start-auto sm:px-3">
             <Bell className="size-3.5 shrink-0" />
             <span>Notifikasi</span>
           </TabsTrigger>
-          <TabsTrigger value="tentang" className="h-9 justify-center rounded-xl text-xs gap-1.5 px-2.5 data-active:bg-[#EEF4FF] data-active:text-[#1545AB] data-active:shadow-none sm:px-3">
+          <TabsTrigger value="tentang" className="col-span-2 col-start-4 h-9 justify-center rounded-xl text-xs gap-1.5 px-2.5 data-active:bg-[#EEF4FF] data-active:text-[#1545AB] data-active:shadow-none sm:col-span-1 sm:col-start-auto sm:px-3">
             <Info className="size-3.5 shrink-0" />
             <span>Tentang</span>
           </TabsTrigger>
