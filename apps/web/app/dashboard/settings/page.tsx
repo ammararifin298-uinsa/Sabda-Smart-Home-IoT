@@ -557,20 +557,30 @@ export default function SettingsPage() {
                           {u.email}
                         </p>
                       </div>
-                      <div className="flex shrink-0 items-center gap-2">
-                        <StatusBadge variant={u.role === "admin" ? "live" : "success"}>
+                      <div className="flex shrink-0 items-center justify-end gap-2">
+                        <StatusBadge
+                          variant={u.role === "admin" ? "live" : "success"}
+                          className="min-w-[84px] justify-center"
+                        >
                           {u.role === "admin" ? "Admin" : "Keluarga"}
                         </StatusBadge>
-                        {isAdmin && u.email !== "ayah@sabda.id" && (
-                          <button
-                            type="button"
-                            onClick={() => handleDeleteUser(u)}
-                            aria-label={`Hapus ${u.name}`}
-                            className="inline-flex items-center gap-1 rounded-lg border border-[#FECACA] bg-[#FEF2F2] px-2.5 py-1 text-[11px] font-semibold text-[#DC2626] transition-colors hover:bg-[#FEE2E2]"
-                          >
-                            <Trash2 className="size-3.5" />
-                            <span>Hapus</span>
-                          </button>
+                        {isAdmin && (
+                          u.email !== "ayah@sabda.id" ? (
+                            <button
+                              type="button"
+                              onClick={() => handleDeleteUser(u)}
+                              aria-label={`Hapus ${u.name}`}
+                              className="inline-flex w-[76px] items-center justify-center gap-1 rounded-lg border border-[#FECACA] bg-[#FEF2F2] px-2.5 py-1 text-[11px] font-semibold text-[#DC2626] transition-colors hover:bg-[#FEE2E2]"
+                            >
+                              <Trash2 className="size-3.5 shrink-0" />
+                              <span>Hapus</span>
+                            </button>
+                          ) : (
+                            <span
+                              aria-hidden="true"
+                              className="inline-block w-[76px]"
+                            />
+                          )
                         )}
                       </div>
                     </div>

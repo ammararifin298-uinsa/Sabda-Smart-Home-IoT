@@ -53,8 +53,8 @@ export function HouseIllustration({
               {(
                 [
                   ["kamar", "Kamar"],
-                  ["dapur", "Dapur"],
                   ["ruang_tamu", "Ruang Tamu"],
+                  ["dapur", "Dapur"],
                 ] as [LampKey, string][]
               ).map(([key, label]) => (
                 <button
@@ -85,7 +85,7 @@ export function HouseIllustration({
           )}
           {/* Redup halus untuk ruangan yang lampunya mati */}
           <div className="pointer-events-none absolute inset-0 grid grid-cols-3 px-[7%] pb-[18%] pt-[26%]">
-            {(["kamar", "dapur", "ruang_tamu"] as LampKey[]).map((key) => (
+            {(["kamar", "ruang_tamu", "dapur"] as LampKey[]).map((key) => (
               <div
                 key={key}
                 className={cn(
@@ -193,53 +193,13 @@ export function HouseIllustration({
             )}
           </g>
 
-          {/* ROOM 2: DAPUR (Center) */}
-          <g
-            onClick={() => interactive && onRoomClick?.("dapur")}
-            className={interactive ? "cursor-pointer" : undefined}
-          >
-            <rect
-              x="246"
-              y="134"
-              width="148"
-              height="142"
-              rx="6"
-              fill={dapurOn ? "url(#warmRoom)" : "url(#offRoom)"}
-              stroke={dapurOn ? "#F59E0B" : "#CBD5E1"}
-              strokeWidth={dapurOn ? "1.6" : "1.2"}
-            />
-            {/* Ceiling lamp */}
-            <line x1="320" y1="134" x2="320" y2="148" stroke="#64708A" strokeWidth="2" />
-            <path d="M308 154H332L327 148H313L308 154Z" fill={dapurOn ? "#F59E0B" : "#94A3B8"} />
-            {dapurOn && (
-              <polygon points="308,154 332,154 378,274 262,274" fill="url(#lightCone)" />
-            )}
-            {/* Upper cabinets */}
-            <rect x="262" y="170" width="52" height="24" rx="4" fill="#FFFFFF" stroke="#CBD7EC" strokeWidth="1.4" />
-            <rect x="322" y="170" width="56" height="24" rx="4" fill="#FFFFFF" stroke="#CBD7EC" strokeWidth="1.4" />
-            {/* Counter & dining table */}
-            <rect x="262" y="226" width="116" height="30" rx="4" fill="#FFFFFF" stroke="#94A3B8" strokeWidth="1.4" />
-            <rect x="274" y="218" width="26" height="8" rx="2" fill="#94A3B8" />
-            <circle cx="344" cy="221" r="6" fill={dapurOn ? "#06B6D4" : "#CBD5E1"} />
-
-            {showLabels && (
-              <g>
-                <rect x="260" y="142" width="50" height="18" rx="6" fill="#FFFFFF" fillOpacity="0.92" />
-                <circle cx="270" cy="151" r="3.5" fill={dapurOn ? "#16A34A" : "#94A3B8"} />
-                <text x="278" y="154" fill="#0B1F4B" fontSize="9.5" fontWeight="600" fontFamily="Inter, sans-serif">
-                  Dapur
-                </text>
-              </g>
-            )}
-          </g>
-
-          {/* ROOM 3: RUANG TAMU (Right) */}
+          {/* ROOM 2: RUANG TAMU (Center) */}
           <g
             onClick={() => interactive && onRoomClick?.("ruang_tamu")}
             className={interactive ? "cursor-pointer" : undefined}
           >
             <rect
-              x="404"
+              x="246"
               y="134"
               width="148"
               height="142"
@@ -249,26 +209,66 @@ export function HouseIllustration({
               strokeWidth={ruangTamuOn ? "1.6" : "1.2"}
             />
             {/* Ceiling lamp */}
-            <line x1="478" y1="134" x2="478" y2="148" stroke="#64708A" strokeWidth="2" />
-            <path d="M466 154H490L485 148H471L466 154Z" fill={ruangTamuOn ? "#F59E0B" : "#94A3B8"} />
+            <line x1="320" y1="134" x2="320" y2="148" stroke="#64708A" strokeWidth="2" />
+            <path d="M308 154H332L327 148H313L308 154Z" fill={ruangTamuOn ? "#F59E0B" : "#94A3B8"} />
             {ruangTamuOn && (
-              <polygon points="466,154 490,154 536,274 420,274" fill="url(#lightCone)" />
+              <polygon points="308,154 332,154 378,274 262,274" fill="url(#lightCone)" />
             )}
             {/* Wall frame */}
-            <rect x="448" y="172" width="60" height="28" rx="4" fill="#FFFFFF" stroke="#CBD7EC" strokeWidth="1.5" />
+            <rect x="290" y="172" width="60" height="28" rx="4" fill="#FFFFFF" stroke="#CBD7EC" strokeWidth="1.5" />
             {/* Sofa */}
-            <rect x="424" y="228" width="96" height="28" rx="6" fill="#FFFFFF" stroke="#94A3B8" strokeWidth="1.4" />
-            <rect x="434" y="220" width="76" height="14" rx="4" fill={ruangTamuOn ? "#DBEAFE" : "#E2E8F0"} />
+            <rect x="266" y="228" width="96" height="28" rx="6" fill="#FFFFFF" stroke="#94A3B8" strokeWidth="1.4" />
+            <rect x="276" y="220" width="76" height="14" rx="4" fill={ruangTamuOn ? "#DBEAFE" : "#E2E8F0"} />
             {/* Plant pot */}
-            <rect x="528" y="240" width="14" height="16" rx="3" fill="#CBD5E1" />
-            <circle cx="535" cy="232" r="9" fill="#16A34A" fillOpacity="0.65" />
+            <rect x="370" y="240" width="14" height="16" rx="3" fill="#CBD5E1" />
+            <circle cx="377" cy="232" r="9" fill="#16A34A" fillOpacity="0.65" />
 
             {showLabels && (
               <g>
-                <rect x="418" y="142" width="76" height="18" rx="6" fill="#FFFFFF" fillOpacity="0.92" />
-                <circle cx="428" cy="151" r="3.5" fill={ruangTamuOn ? "#16A34A" : "#94A3B8"} />
-                <text x="436" y="154" fill="#0B1F4B" fontSize="9.5" fontWeight="600" fontFamily="Inter, sans-serif">
+                <rect x="260" y="142" width="76" height="18" rx="6" fill="#FFFFFF" fillOpacity="0.92" />
+                <circle cx="270" cy="151" r="3.5" fill={ruangTamuOn ? "#16A34A" : "#94A3B8"} />
+                <text x="278" y="154" fill="#0B1F4B" fontSize="9.5" fontWeight="600" fontFamily="Inter, sans-serif">
                   Ruang Tamu
+                </text>
+              </g>
+            )}
+          </g>
+
+          {/* ROOM 3: DAPUR (Right) */}
+          <g
+            onClick={() => interactive && onRoomClick?.("dapur")}
+            className={interactive ? "cursor-pointer" : undefined}
+          >
+            <rect
+              x="404"
+              y="134"
+              width="148"
+              height="142"
+              rx="6"
+              fill={dapurOn ? "url(#warmRoom)" : "url(#offRoom)"}
+              stroke={dapurOn ? "#F59E0B" : "#CBD5E1"}
+              strokeWidth={dapurOn ? "1.6" : "1.2"}
+            />
+            {/* Ceiling lamp */}
+            <line x1="478" y1="134" x2="478" y2="148" stroke="#64708A" strokeWidth="2" />
+            <path d="M466 154H490L485 148H471L466 154Z" fill={dapurOn ? "#F59E0B" : "#94A3B8"} />
+            {dapurOn && (
+              <polygon points="466,154 490,154 536,274 420,274" fill="url(#lightCone)" />
+            )}
+            {/* Upper cabinets */}
+            <rect x="420" y="170" width="52" height="24" rx="4" fill="#FFFFFF" stroke="#CBD7EC" strokeWidth="1.4" />
+            <rect x="480" y="170" width="56" height="24" rx="4" fill="#FFFFFF" stroke="#CBD7EC" strokeWidth="1.4" />
+            {/* Counter & dining table */}
+            <rect x="420" y="226" width="116" height="30" rx="4" fill="#FFFFFF" stroke="#94A3B8" strokeWidth="1.4" />
+            <rect x="432" y="218" width="26" height="8" rx="2" fill="#94A3B8" />
+            <circle cx="502" cy="221" r="6" fill={dapurOn ? "#06B6D4" : "#CBD5E1"} />
+
+            {showLabels && (
+              <g>
+                <rect x="418" y="142" width="50" height="18" rx="6" fill="#FFFFFF" fillOpacity="0.92" />
+                <circle cx="428" cy="151" r="3.5" fill={dapurOn ? "#16A34A" : "#94A3B8"} />
+                <text x="436" y="154" fill="#0B1F4B" fontSize="9.5" fontWeight="600" fontFamily="Inter, sans-serif">
+                  Dapur
                 </text>
               </g>
             )}

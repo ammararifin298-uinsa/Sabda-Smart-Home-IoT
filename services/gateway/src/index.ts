@@ -2,6 +2,7 @@ import crypto from "node:crypto";
 import express from "express";
 import type { Request, Response, NextFunction } from "express";
 import { createProxyMiddleware } from "http-proxy-middleware";
+import { WebSocketServer, WebSocket } from "ws";
 
 const app = express();
 app.disable("x-powered-by");
@@ -90,6 +91,49 @@ app.get(["/health", "/api/health"], async (_req, res) => {
   });
 });
 
+// Tangani POST /api/relay secara langsung agar perintah bisa di-push instan ke ESP32 via WebSocket.
+const deviceSockets = new Map<string, { ws: WebSocket; token: string }>();
+
+app.post("/api/relay", express.json({ limit: "16kb" }), async (req, res) => {
+  try {
+    const upstream = await fetch(`${targets.relay}/api/relay`, {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify(req.body ?? {}),
+      signal: AbortSignal.timeout(5000),
+    });
+    const text = await upstream.text();
+    let parsed: { commands?: Array<{ id: number; device_id: string; lampu: string; nyala: boolean; state: string }> } | null = null;
+    try {
+      parsed = JSON.parse(text);
+    } catch {
+      parsed = null;
+    }
+
+    if (upstream.ok && Array.isArray(parsed?.commands)) {
+      const byDevice = new Map<string, typeof parsed.commands>();
+      for (const cmd of parsed.commands) {
+        if (cmd.state !== "pending") continue;
+        const list = byDevice.get(cmd.device_id) ?? [];
+        list.push(cmd);
+        byDevice.set(cmd.device_id, list);
+      }
+      for (const [deviceId, cmds] of byDevice) {
+        const entry = deviceSockets.get(deviceId);
+        if (entry && entry.ws.readyState === WebSocket.OPEN) {
+          entry.ws.send(JSON.stringify({ type: "command", perintah: cmds }));
+        }
+      }
+    }
+
+    res.status(upstream.status);
+    res.setHeader("content-type", upstream.headers.get("content-type") ?? "application/json");
+    res.send(text);
+  } catch (err) {
+    res.status(502).json({ error: "relay-command-service tidak tersedia", detail: String(err) });
+  }
+});
+
 // Jangan pasang body parser sebelum proxy.
 app.use(
   createProxyMiddleware({
@@ -139,6 +183,105 @@ const server = app.listen(PORT, "0.0.0.0", () => {
     })
   );
 });
+
+const wss = new WebSocketServer({ noServer: true });
+const aliveMap = new WeakMap<WebSocket, boolean>();
+
+server.on("upgrade", (req, socket, head) => {
+  const url = new URL(req.url ?? "/", `http://${req.headers.host ?? "localhost"}`);
+  if (url.pathname !== "/ws/device") {
+    socket.destroy();
+    return;
+  }
+
+  const deviceId = url.searchParams.get("device_id") || "sabda-node-01";
+  const token =
+    url.searchParams.get("token") ||
+    (req.headers["x-device-token"] as string | undefined) ||
+    "";
+
+  wss.handleUpgrade(req, socket, head, (ws) => {
+    const prev = deviceSockets.get(deviceId);
+    if (prev && prev.ws !== ws && prev.ws.readyState === WebSocket.OPEN) {
+      prev.ws.close(1000, "replaced");
+    }
+    deviceSockets.set(deviceId, { ws, token });
+    aliveMap.set(ws, true);
+    ws.send(JSON.stringify({ type: "connected", device_id: deviceId }));
+    console.log(
+      JSON.stringify({
+        ts: new Date().toISOString(),
+        service: "gateway",
+        event: "ws_device_connected",
+        device_id: deviceId,
+      })
+    );
+
+    ws.on("pong", () => aliveMap.set(ws, true));
+
+    ws.on("message", async (raw) => {
+      try {
+        const msg = JSON.parse(raw.toString()) as {
+          type?: string;
+          ack?: number[];
+          lampu?: Record<string, boolean>;
+          sensor?: Record<string, unknown>;
+          rssi?: number;
+          uptime_s?: number;
+        };
+        if (msg.type === "ack" && msg.lampu && msg.sensor) {
+          await fetch(`${targets.telemetry}/api/telemetry`, {
+            method: "POST",
+            headers: {
+              "content-type": "application/json",
+              ...(token ? { "x-device-token": token } : {}),
+            },
+            body: JSON.stringify({
+              device_id: deviceId,
+              event: "perubahan",
+              ack: Array.isArray(msg.ack) ? msg.ack : [],
+              lampu: msg.lampu,
+              sensor: msg.sensor,
+              rssi: msg.rssi ?? -50,
+              uptime_s: msg.uptime_s ?? 0,
+            }),
+            signal: AbortSignal.timeout(4000),
+          });
+        }
+      } catch {
+        // ignore malformed frames
+      }
+    });
+
+    ws.on("close", () => {
+      const cur = deviceSockets.get(deviceId);
+      if (cur?.ws === ws) deviceSockets.delete(deviceId);
+      console.log(
+        JSON.stringify({
+          ts: new Date().toISOString(),
+          service: "gateway",
+          event: "ws_device_disconnected",
+          device_id: deviceId,
+        })
+      );
+    });
+  });
+});
+
+const wsHeartbeat = setInterval(() => {
+  for (const [deviceId, entry] of deviceSockets) {
+    if (aliveMap.get(entry.ws) === false) {
+      entry.ws.terminate();
+      deviceSockets.delete(deviceId);
+      continue;
+    }
+    aliveMap.set(entry.ws, false);
+    if (entry.ws.readyState === WebSocket.OPEN) {
+      entry.ws.ping();
+    }
+  }
+}, 20_000);
+wsHeartbeat.unref();
 
 function gracefulShutdown(signal: string) {
   console.log(

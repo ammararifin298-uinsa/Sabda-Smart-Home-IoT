@@ -16,18 +16,18 @@ export const ROOM_METADATA: RoomInfo[] = [
     iconName: "bed",
   },
   {
-    key: "dapur",
-    label: "Dapur",
-    subtitle: "Lampu area dapur dan meja makan",
-    relayChannel: "GPIO 19 (LED Kuning, ESP32 V1)",
-    iconName: "utensils",
-  },
-  {
     key: "ruang_tamu",
     label: "Ruang Tamu",
     subtitle: "Lampu utama ruang keluarga",
     relayChannel: "GPIO 23 (LED Merah, ESP32 V1)",
     iconName: "sofa",
+  },
+  {
+    key: "dapur",
+    label: "Dapur",
+    subtitle: "Lampu area dapur dan meja makan",
+    relayChannel: "GPIO 19 (LED Kuning, ESP32 V1)",
+    iconName: "utensils",
   },
 ];
 

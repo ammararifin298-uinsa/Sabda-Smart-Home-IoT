@@ -23,6 +23,8 @@ const DATABASE_URL =
 
 const pool = new Pool({ connectionString: DATABASE_URL });
 const lastLamps = new Map<string, string>();
+const lastSensorLog = new Map<string, { at: number; temp: number | null; hum: number | null }>();
+const lastConnLog = new Map<string, number>();
 
 const wib = () =>
   new Date(Date.now() + 7 * 3600_000).toISOString().replace(/\.\d{3}Z$/, "+07:00");
@@ -173,10 +175,49 @@ app.post("/api/telemetry", async (req, res) => {
       /* ignore parse error */
     }
   }
+  if ((b.event as string) === "baca_suhu") {
+    void call("POST", `${ACTIVITY_URL}/internal/events`, {
+      category: "voice",
+      title: "Cek suhu & kelembapan via Perintah Suara (Xiaozhi)",
+      detail:
+        temp !== null && hum !== null
+          ? `Suhu ${temp} C, Kelembapan ${hum} %RH dibaca dari DHT22 melalui Xiaozhi MCP.`
+          : "Permintaan cek suhu diterima via Xiaozhi MCP, namun sensor DHT22 gagal dibaca.",
+      device_id: b.device_id,
+    });
+  }
+
   if (b.sensor.status === "error") {
     void call("POST", `${ACTIVITY_URL}/internal/events`, {
       category: "sensor",
       title: "DHT22 gagal dibaca",
+      detail: `Sensor DHT22 pada ${b.device_id} gagal mengembalikan pembacaan valid.`,
+      device_id: b.device_id,
+    });
+  } else if (temp !== null && hum !== null) {
+    const now = Date.now();
+    const prevS = lastSensorLog.get(b.device_id);
+    const tempDelta = prevS?.temp != null ? Math.abs(temp - prevS.temp) : 999;
+    const humDelta = prevS?.hum != null ? Math.abs(hum - prevS.hum) : 999;
+    if (!prevS || now - prevS.at >= 5 * 60_000 || tempDelta >= 0.5 || humDelta >= 3) {
+      lastSensorLog.set(b.device_id, { at: now, temp, hum });
+      void call("POST", `${ACTIVITY_URL}/internal/events`, {
+        category: "sensor",
+        title: "Data sensor DHT22 diperbarui",
+        detail: `Pembacaan live: Suhu ${temp} C, Kelembapan ${hum} %RH, RSSI ${b.rssi} dBm, status sensor ok.`,
+        device_id: b.device_id,
+      });
+    }
+  }
+
+  const nowConn = Date.now();
+  const prevConnAt = lastConnLog.get(b.device_id) ?? 0;
+  if (prevSig === undefined || (b.uptime_s <= 15 && nowConn - prevConnAt >= 30_000)) {
+    lastConnLog.set(b.device_id, nowConn);
+    void call("POST", `${ACTIVITY_URL}/internal/events`, {
+      category: "connection",
+      title: "ESP32 V1 terhubung ke backend",
+      detail: `Perangkat ${b.device_id} online melalui Wi-Fi (RSSI ${b.rssi} dBm, uptime ${b.uptime_s} dtk).`,
       device_id: b.device_id,
     });
   }
@@ -243,6 +284,12 @@ app.get("/api/telemetry/history", async (req, res) => {
 
 initDb()
   .then(() => {
+    void call("POST", `${ACTIVITY_URL}/internal/events`, {
+      category: "system",
+      title: "Backend telemetri SABDA aktif",
+      detail: "Layanan PostgreSQL, Gateway, dan Microservices siap menerima data live.",
+      device_id: DEFAULT_DEVICE_ID,
+    });
     app.listen(PORT, () =>
       console.log(`[telemetry-service] :${PORT} (PostgreSQL)`)
     );

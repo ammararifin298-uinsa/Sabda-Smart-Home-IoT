@@ -39,6 +39,7 @@ bool stRuangTamu = false;
 bool stKamar = false;
 bool stDapur = false;
 bool perluKirimPerubahan = false;
+bool perluKirimCekSuhu = false;
 bool wifiSebelumnyaAktif = true;
 
 String serverUrl = "";
@@ -139,7 +140,7 @@ void kirimTelemetri(const char* eventType, const int* ackList = nullptr, int ack
   serializeJson(doc, body);
 
   HTTPClient http;
-  http.setTimeout(800);
+  http.setTimeout(3000);
   http.begin(serverUrl);
   http.addHeader("Content-Type", "application/json");
   http.addHeader("X-Device-Token", DEVICE_TOKEN);
@@ -176,9 +177,8 @@ void kirimTelemetri(const char* eventType, const int* ackList = nullptr, int ack
       }
     }
   } else {
-    Serial.printf("[SABDA] HTTP POST gagal (code=%d), coba lagi 30 dtk agar Xiaozhi tetap lancar\n", code);
-    serverUrl = "";
-    intervalKirim = 30000;
+    Serial.printf("[SABDA] HTTP POST gagal (code=%d), coba lagi 5 dtk\n", code);
+    intervalKirim = 5000;
   }
   http.end();
 }
@@ -282,6 +282,7 @@ void tanganiPesan(const String& payload) {
       }
     } else if (nama == "baca_suhu") {
       bacaDHT();
+      perluKirimCekSuhu = true;
       if (isnan(suhu) || isnan(lembap)) jawabTeks(id, "Sensor DHT22 gagal dibaca", true);
       else jawabTeks(id, "Suhu " + String(suhu, 1) + " derajat Celsius, kelembapan " + String(lembap, 0) + " persen");
     } else {
@@ -353,6 +354,12 @@ void loop() {
     perluKirimPerubahan = false;
     kirimTerakhir = millis();
     kirimTelemetri("perubahan");
+  }
+
+  if (perluKirimCekSuhu) {
+    perluKirimCekSuhu = false;
+    kirimTerakhir = millis();
+    kirimTelemetri("baca_suhu");
   }
 
   if (millis() - kirimTerakhir >= intervalKirim) {

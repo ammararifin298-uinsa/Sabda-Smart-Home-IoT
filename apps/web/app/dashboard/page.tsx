@@ -551,40 +551,43 @@ export default function DashboardOverviewPage() {
                 : "Percakapan contoh, simulasi suara Xiaozhi"}
             </StatusBadge>
 
-            <div className="space-y-3">
-              {chatMessages.slice(-2).map((msg) => (
-                <div
-                  key={msg.id}
-                  className={cn(
-                    "rounded-xl border p-3 text-xs leading-relaxed",
-                    msg.sender === "sabda"
-                      ? "border-[#DBEAFE] bg-[#F5F9FF] text-[#0B1F4B]"
-                      : "border-[#E4E9F2] bg-[#F7F9FC] text-[#0B1F4B]"
-                  )}
-                >
-                  <div className="mb-1 flex items-center justify-between">
-                    <span className="font-semibold inline-flex items-center gap-1">
-                      {msg.sender === "sabda" ? (
-                        <>
-                          <Bot className="size-3.5 text-[#7C5CFF]" />
-                          SABDA
-                        </>
-                      ) : (
-                        "Anda"
-                      )}
-                    </span>
-                    <span className="text-[10px] text-[#64708A]">
-                      {formatTimeShort(msg.timestamp)}
-                    </span>
+            <div className="max-h-[360px] space-y-2.5 overflow-y-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+              {chatMessages.map((msg) => {
+                const isBot = msg.sender === "sabda";
+                return (
+                  <div
+                    key={msg.id}
+                    className={cn(
+                      "max-w-[85%] rounded-2xl border p-3 text-xs leading-relaxed",
+                      isBot
+                        ? "mr-auto rounded-tl-sm border-[#DCE8FF] bg-white text-[#0B1F4B]"
+                        : "ml-auto rounded-tr-sm border-[#D6E4FF] bg-[#EEF4FF] text-[#0B1F4B]"
+                    )}
+                  >
+                    <div className="mb-1 flex items-center justify-between gap-3">
+                      <span className="font-semibold inline-flex items-center gap-1">
+                        {isBot ? (
+                          <>
+                            <Bot className="size-3.5 text-[#7C5CFF]" />
+                            SABDA
+                          </>
+                        ) : (
+                          "Anda"
+                        )}
+                      </span>
+                      <span className="text-[10px] text-[#64708A]">
+                        {formatTimeShort(msg.timestamp)}
+                      </span>
+                    </div>
+                    <p>{msg.text}</p>
+                    {msg.actionBadge && (
+                      <span className="mt-2 inline-block rounded-md bg-[#ECFDF3] px-2 py-0.5 text-[10px] font-medium text-[#16A34A]">
+                        {msg.actionBadge}
+                      </span>
+                    )}
                   </div>
-                  <p>{msg.text}</p>
-                  {msg.actionBadge && (
-                    <span className="mt-2 inline-block rounded-md bg-[#ECFDF3] px-2 py-0.5 text-[10px] font-medium text-[#16A34A]">
-                      {msg.actionBadge}
-                    </span>
-                  )}
-                </div>
-              ))}
+                );
+              })}
             </div>
           </div>
 

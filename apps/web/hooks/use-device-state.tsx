@@ -108,7 +108,7 @@ const DEFAULT_SETTINGS: AppSettings = {
   profileName: "Admin SABDA",
   profileRole: "Admin Sistem",
   profileEmail: "admin@sabda.id",
-  s3IpAddress: "192.168.161.134",
+  s3IpAddress: "192.168.137.170",
 };
 
 function createInitialState(): DeviceState {
@@ -190,34 +190,131 @@ function deviceReducer(state: DeviceState, action: Action): DeviceState {
         return dev;
       });
 
-      // Auto-generate percakapan chat jika backend menangkap perintah suara (source === "voice")
+      // Auto-generate percakapan chat jika backend menangkap perintah suara (source === "voice").
+      // Kelompokkan perintah suara yang berdekatan (<= 4 detik) agar perintah "semua lampu"
+      // atau gabungan beberapa lampu tampil sebagai 1 percakapan alami.
       const voiceCommands = action.commands
         .filter((c) => c.source === "voice")
-        .slice(0, 8)
+        .slice(0, 30)
         .reverse();
 
-      const generatedVoiceChats: ChatMessage[] = voiceCommands.flatMap((cmd) => {
-        const roomLabel = (LAMP_LABELS[cmd.lampu] ?? cmd.lampu).toLowerCase();
-        const verb = cmd.nyala ? "nyalakan" : "matikan";
-        const pastVerb = cmd.nyala ? "dinyalakan" : "dimatikan";
-        return [
-          {
-            id: `voice-u-${cmd.id}`,
-            sender: "user" as const,
-            text: `Sabda, ${verb} lampu ${roomLabel}.`,
-            timestamp: cmd.created_at,
-            isSimulated: true,
-          },
-          {
-            id: `voice-b-${cmd.id}`,
-            sender: "sabda" as const,
-            text: `Baik, lampu ${roomLabel} sudah berhasil ${pastVerb} melalui ESP32 V1.`,
-            timestamp: cmd.acked_at ?? cmd.created_at,
-            actionBadge: `Xiaozhi AI | set_lampu (${LAMP_LABELS[cmd.lampu] ?? cmd.lampu})`,
-            isSimulated: true,
-          },
-        ];
+      const voiceGroups: typeof voiceCommands[] = [];
+      for (const cmd of voiceCommands) {
+        const lastGroup = voiceGroups[voiceGroups.length - 1];
+        const cmdMs = Date.parse(cmd.created_at);
+        const prevMs = lastGroup ? Date.parse(lastGroup[lastGroup.length - 1].created_at) : 0;
+        if (lastGroup && Number.isFinite(cmdMs) && Number.isFinite(prevMs) && Math.abs(cmdMs - prevMs) <= 4000) {
+          lastGroup.push(cmd);
+        } else {
+          voiceGroups.push([cmd]);
+        }
+      }
+
+      const formatRoomList = (names: string[]) => {
+        if (names.length === 1) return names[0];
+        if (names.length === 2) return `${names[0]} dan ${names[1]}`;
+        return `${names.slice(0, -1).join(", ")}, dan ${names[names.length - 1]}`;
+      };
+
+      const generatedLampTurns = voiceGroups.slice(-20).map((group) => {
+        const byLamp = new Map<LampKey, (typeof group)[number]>();
+        for (const c of group) byLamp.set(c.lampu, c);
+        const uniqueCmds = Array.from(byLamp.values());
+
+        const onNames = uniqueCmds
+          .filter((c) => c.nyala)
+          .map((c) => (LAMP_LABELS[c.lampu] ?? c.lampu).toLowerCase());
+        const offNames = uniqueCmds
+          .filter((c) => !c.nyala)
+          .map((c) => (LAMP_LABELS[c.lampu] ?? c.lampu).toLowerCase());
+        const allBadgeNames = uniqueCmds.map((c) => LAMP_LABELS[c.lampu] ?? c.lampu);
+
+        let userText = "";
+        let botText = "";
+        let badgeTarget = allBadgeNames.join(", ");
+
+        if (uniqueCmds.length === 3 && onNames.length === 3) {
+          userText = "Sabda, nyalakan semua lampu.";
+          botText = "Baik, semua lampu (Kamar, Ruang Tamu, dan Dapur) sudah berhasil dinyalakan melalui ESP32 V1.";
+          badgeTarget = "Semua";
+        } else if (uniqueCmds.length === 3 && offNames.length === 3) {
+          userText = "Sabda, matikan semua lampu.";
+          botText = "Baik, semua lampu (Kamar, Ruang Tamu, dan Dapur) sudah berhasil dimatikan melalui ESP32 V1.";
+          badgeTarget = "Semua";
+        } else if (onNames.length > 0 && offNames.length > 0) {
+          userText = `Sabda, nyalakan lampu ${formatRoomList(onNames)} dan matikan lampu ${formatRoomList(offNames)}.`;
+          botText = `Baik, lampu ${formatRoomList(onNames)} sudah dinyalakan dan lampu ${formatRoomList(offNames)} sudah dimatikan melalui ESP32 V1.`;
+          badgeTarget = `${uniqueCmds.length} Perintah`;
+        } else if (onNames.length > 0) {
+          userText = `Sabda, nyalakan lampu ${formatRoomList(onNames)}.`;
+          botText = `Baik, lampu ${formatRoomList(onNames)} sudah berhasil dinyalakan melalui ESP32 V1.`;
+        } else {
+          userText = `Sabda, matikan lampu ${formatRoomList(offNames)}.`;
+          botText = `Baik, lampu ${formatRoomList(offNames)} sudah berhasil dimatikan melalui ESP32 V1.`;
+        }
+
+        const firstCmd = uniqueCmds[0];
+        const lastCmd = uniqueCmds[uniqueCmds.length - 1];
+        return {
+          sortMs: Date.parse(firstCmd.created_at) || 0,
+          messages: [
+            {
+              id: `voice-u-${firstCmd.id}`,
+              sender: "user" as const,
+              text: userText,
+              timestamp: firstCmd.created_at,
+              isSimulated: true,
+            },
+            {
+              id: `voice-b-${lastCmd.id}`,
+              sender: "sabda" as const,
+              text: botText,
+              timestamp: lastCmd.acked_at ?? lastCmd.created_at,
+              actionBadge: `Xiaozhi AI | set_lampu (${badgeTarget})`,
+              isSimulated: true,
+            },
+          ] as ChatMessage[],
+        };
       });
+
+      const generatedSensorTurns = action.activities
+        .filter((a) => a.category === "voice" && a.title.startsWith("Cek suhu"))
+        .slice(0, 10)
+        .map((a) => {
+          const detailStr = a.detail ?? "";
+          const match = detailStr.match(/Suhu\s+([\d.]+)\s*C,\s*Kelembapan\s+([\d.]+)\s*%RH/i);
+          const replyText = match
+            ? `Suhu ruangan saat ini ${match[1]} °C dengan kelembapan ${match[2]} %RH (dibaca dari DHT22).`
+            : detailStr || a.title;
+          return {
+            sortMs: Date.parse(a.timestamp) || 0,
+            messages: [
+              {
+                id: `voice-suhu-u-${a.id}`,
+                sender: "user" as const,
+                text: "Sabda, berapa suhu dan kelembapan ruangan sekarang?",
+                timestamp: a.timestamp,
+                isSimulated: true,
+              },
+              {
+                id: `voice-suhu-b-${a.id}`,
+                sender: "sabda" as const,
+                text: replyText,
+                timestamp: a.timestamp,
+                actionBadge: "Xiaozhi AI | baca_suhu (DHT22)",
+                isSimulated: true,
+              },
+            ] as ChatMessage[],
+          };
+        });
+
+      const generatedVoiceChats: ChatMessage[] = [
+        ...generatedLampTurns,
+        ...generatedSensorTurns,
+      ]
+        .sort((a, b) => a.sortMs - b.sortMs)
+        .slice(-20)
+        .flatMap((turn) => turn.messages);
 
       const hasLiveVoiceChats = generatedVoiceChats.length > 0;
 
@@ -521,6 +618,11 @@ export function DeviceStateProvider({
     backendConnectedRef.current = state.backendConnected;
   }, [state.backendConnected]);
 
+  const s3PingRef = useRef<{
+    status: "online" | "offline" | "standby";
+    latencyMs: number | null;
+  }>({ status: "standby", latencyMs: null });
+
   const syncFromGateway = useCallback(async (overrideMode?: DataSourceMode) => {
     const mode = overrideMode ?? settingsRef.current.dataSourceMode;
 
@@ -542,20 +644,36 @@ export function DeviceStateProvider({
 
     try {
       const s3Ip = settingsRef.current.s3IpAddress.trim();
-      const s3PingPromise = s3Ip
-        ? fetch(`/api/s3-ping?ip=${encodeURIComponent(s3Ip)}`)
+      if (!s3Ip) {
+        s3PingRef.current = { status: "standby", latencyMs: null };
+      } else {
+        const ctrl = new AbortController();
+        const timer = window.setTimeout(() => ctrl.abort(), 5000);
+        void fetch(`/api/s3-ping?ip=${encodeURIComponent(s3Ip)}`, {
+          signal: ctrl.signal,
+        })
           .then((r) => (r.ok ? r.json() : null))
-          .catch(() => null)
-        : Promise.resolve(null);
+          .then((parsed: { configured?: boolean; online?: boolean; latencyMs?: number | null } | null) => {
+            if (parsed?.configured) {
+              s3PingRef.current = {
+                status: parsed.online ? "online" : "offline",
+                latencyMs: parsed.latencyMs ?? null,
+              };
+            } else if (parsed !== null) {
+              s3PingRef.current = { status: "offline", latencyMs: null };
+            }
+          })
+          .catch(() => { })
+          .finally(() => window.clearTimeout(timer));
+      }
 
-      const [latest, history, commands, activities, devices, pingData] =
+      const [latest, history, commands, activities, devices] =
         await Promise.all([
           fetchLiveTelemetryLatest(),
           fetchLiveTelemetryHistory("24h"),
           fetchLiveCommands(),
           fetchLiveActivities(50),
           fetchLiveDevices(),
-          s3PingPromise,
         ]);
 
       // Notify transitions pending -> acked / failed from real ESP32 V1
@@ -578,21 +696,9 @@ export function DeviceStateProvider({
         prevCommandsRef.current.set(cmd.id, cmd.state);
       });
 
-      let s3PingStatus: "online" | "offline" | "standby" = "standby";
-      let s3PingLatencyMs: number | null = null;
-      if (s3Ip) {
-        const parsed = pingData as {
-          configured?: boolean;
-          online?: boolean;
-          latencyMs?: number | null;
-        } | null;
-        if (parsed?.configured) {
-          s3PingStatus = parsed.online ? "online" : "offline";
-          s3PingLatencyMs = parsed.latencyMs ?? null;
-        } else {
-          s3PingStatus = "offline";
-        }
-      }
+      const { status: s3PingStatus, latencyMs: s3PingLatencyMs } = s3Ip
+        ? s3PingRef.current
+        : { status: "standby" as const, latencyMs: null };
 
       dispatch({
         type: "SYNC_FROM_BACKEND",
@@ -666,6 +772,7 @@ export function DeviceStateProvider({
           });
           queued.forEach((c) => prevCommandsRef.current.set(c.id, c.state));
           dispatch({ type: "COMMANDS_QUEUED", commands: queued });
+          window.setTimeout(() => void syncFromGateway(), 250);
           toast.info(`Mengirim perintah Lampu ${roomLabel}...`, {
             description: "Menunggu eksekusi dan konfirmasi dari ESP32 V1.",
           });
@@ -704,7 +811,7 @@ export function DeviceStateProvider({
         }
       }, 900);
     },
-    []
+    [syncFromGateway]
   );
 
   const toggleLamp = useCallback(
@@ -733,6 +840,7 @@ export function DeviceStateProvider({
           });
           queued.forEach((c) => prevCommandsRef.current.set(c.id, c.state));
           dispatch({ type: "COMMANDS_QUEUED", commands: queued });
+          window.setTimeout(() => void syncFromGateway(), 250);
           toast.info(
             targetState
               ? "Mengirim perintah Nyalakan Semua Lampu..."
@@ -750,7 +858,7 @@ export function DeviceStateProvider({
         void executeSingleLampCommand(lamp, targetState, "dashboard");
       });
     },
-    [executeSingleLampCommand]
+    [executeSingleLampCommand, syncFromGateway]
   );
 
   const simulateVoiceCommand = useCallback(

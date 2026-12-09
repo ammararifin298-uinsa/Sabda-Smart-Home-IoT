@@ -32,25 +32,62 @@ export async function GET(request: NextRequest) {
   }
 
   const isWin = process.platform === "win32";
-  const args = isWin ? ["-n", "1", "-w", "1000", ip] : ["-c", "1", "-W", "1", ip];
+  const args = isWin ? ["-n", "2", "-w", "2000", ip] : ["-c", "2", "-W", "2", ip];
   const startedAt = Date.now();
 
   try {
-    await execFileAsync("ping", args, { timeout: 2200 });
-    return NextResponse.json({
-      configured: true,
-      online: true,
-      ip,
-      latencyMs: Date.now() - startedAt,
-      checkedAt: new Date().toISOString(),
-    });
+    const { stdout } = await execFileAsync("ping", args, { timeout: 4500 });
+    const replied = isWin
+      ? /TTL=/i.test(stdout)
+      : /1 received|2 received|bytes from/i.test(stdout);
+    if (replied) {
+      return NextResponse.json({
+        configured: true,
+        online: true,
+        ip,
+        latencyMs: Math.max(1, Math.round((Date.now() - startedAt) / 2)),
+        checkedAt: new Date().toISOString(),
+      });
+    }
   } catch {
-    return NextResponse.json({
-      configured: true,
-      online: false,
-      ip,
-      latencyMs: null,
-      checkedAt: new Date().toISOString(),
-    });
+    // Jika ping di dalam Docker terbentur subnet 172.17.x.x (docker0),
+    // lanjutkan ke helper ping di host Windows via host.docker.internal
   }
+
+  // Fallback: tanyakan ke Host Ping Helper (mengatasi bentrok subnet 172.17.0.0/16 di Docker)
+  const hostHelperUrl =
+    process.env.S3_PING_PROXY_URL || "http://host.docker.internal:4099/ping";
+  try {
+    const proxyRes = await fetch(
+      `${hostHelperUrl}?ip=${encodeURIComponent(ip)}`,
+      {
+        cache: "no-store",
+        signal: AbortSignal.timeout(5500),
+      }
+    );
+    if (proxyRes.ok) {
+      const data = (await proxyRes.json()) as {
+        online?: boolean;
+        latencyMs?: number | null;
+        checkedAt?: string;
+      };
+      return NextResponse.json({
+        configured: true,
+        online: Boolean(data.online),
+        ip,
+        latencyMs: data.latencyMs ?? null,
+        checkedAt: data.checkedAt ?? new Date().toISOString(),
+      });
+    }
+  } catch {
+    // Host helper tidak aktif -> kembalikan offline
+  }
+
+  return NextResponse.json({
+    configured: true,
+    online: false,
+    ip,
+    latencyMs: null,
+    checkedAt: new Date().toISOString(),
+  });
 }
