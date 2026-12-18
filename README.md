@@ -30,7 +30,7 @@ Proyek ini dikembangkan untuk memenuhi **Ujian Akhir Semester (UAS)** Mata Kulia
                        [ESP32 V1 IoT Node]
                      (3 LED GPIO + DHT22)
                                 |
-                   (HTTP POST /api/telemetry)
+                   (HTTP POST /api/telemetry & WS /ws/device)
                                 v
                    [API Gateway :4000 (Node.js)]
           +------------+------------+------------+
@@ -66,7 +66,8 @@ sabda/
 ├── db/
 │   └── init.sql                    # Skema tabel PostgreSQL & seed akun awal
 ├── docs/
-│   └── architecture.md             # Dokumentasi arsitektur sistem
+│   ├── architecture.md             # Dokumentasi arsitektur sistem
+│   └── esai/                       # Laporan & esai UAS IoT (MD, DOCX, PDF)
 ├── firmware/
 │   └── esp32-v1/
 │       ├── README.md               # Panduan pinout, library, dan upload ESP32
